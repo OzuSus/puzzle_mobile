@@ -22,7 +22,23 @@ android {
         }
     }
 
+    androidResources {
+        // Tạo danh sách ngôn ngữ từ các thư mục values-*, để Android 13+ cho chọn ngôn ngữ riêng cho app.
+        generateLocaleConfig = true
+    }
+
+    bundle {
+        language {
+            // Người chơi có thể chọn ngôn ngữ khác ngôn ngữ của máy, nên gói cài đặt phải có đủ.
+            enableSplit = false
+        }
+    }
+
     buildTypes {
+        debug {
+            // Thêm en-XA (chữ dài) và ar-XB (phải sang trái) để thử giao diện.
+            isPseudoLocalesEnabled = true
+        }
         release {
             signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
