@@ -1,49 +1,49 @@
-# Hiệu năng
+# Performance
 
-Bàn chơi có thể vẽ 300 mảnh cùng lúc, nên hiệu năng phải tính từ đầu. Các ngưỡng dưới đây là **mục tiêu, chưa đo**. Kết quả đo ghi vào bảng cuối file.
+The board may draw 300 pieces at the same time, so performance matters from the start. The limits below are **targets that have not been measured yet**. Record results in the table at the end.
 
-## Mục tiêu
-| Chỉ số | Mục tiêu | Đo trên |
+## Targets
+| Metric | Target | Measured on |
 |---|---|---|
-| Thời gian một khung hình khi kéo, zoom | Dưới 16,7 ms (60 hình/giây) ở ít nhất 95% khung hình | Máy yếu, 300 mảnh |
-| Mở app lần đầu | Dưới 2 giây | Máy yếu |
-| Tạo ván 300 mảnh | Dưới 2 giây, có hiện tiến trình | Máy yếu |
-| Bộ nhớ cho ảnh và mảnh | Dưới 100 MB | 300 mảnh |
-| Dung lượng tải về | Dưới 30 MB | Google Play |
+| Frame time while dragging and zooming | Below 16.7 ms (60 frames per second) for at least 95% of frames | Low-end device, 300 pieces |
+| Cold start | Below 2 seconds | Low-end device |
+| Creating a 300-piece game | Below 2 seconds, with a progress indicator | Low-end device |
+| Memory for the picture and pieces | Below 100 MB | 300 pieces |
+| Download size | Below 30 MB | Google Play |
 
-**Máy yếu** là điện thoại thật có RAM 2–3 GB. Luôn đo bằng bản release, vì bản debug chậm hơn nhiều.
+A **low-end device** is a real phone with 2-3 GB of RAM. Always measure a release build, because debug builds are much slower.
 
-## Quy tắc
-**Ảnh**
-- Giải mã ở kích thước cần dùng, cạnh dài tối đa 2048px. Ảnh 2048×2048 đã chiếm khoảng 16 MB bộ nhớ.
-- Đọc, giải mã và cắt ảnh ngoài main thread.
-- Ảnh thu nhỏ trong thư viện dùng file riêng, không tải ảnh gốc.
+## Rules
+**Pictures**
+- Decode at the size that is needed, with a long side of at most 2048px. A 2048x2048 picture already takes about 16 MB of memory.
+- Read, decode and cut pictures outside the main thread.
+- Library thumbnails use separate files, not the full picture.
 
-**Vẽ**
-- Cắt sẵn hình mảnh một lần, không cắt lại mỗi khung hình.
-- Không tạo đối tượng mới trong hàm vẽ.
-- Chỉ vẽ mảnh nằm trong màn hình.
-- Khi kéo, chỉ khối đang kéo thay đổi. Phần còn lại nên vẽ từ lớp đã lưu sẵn.
-- Bóng của mảnh vẽ sẵn, không tính trong lúc kéo.
+**Drawing**
+- Cut piece shapes once, not for every frame.
+- Do not create objects inside drawing functions.
+- Draw only the pieces that are on screen.
+- While dragging, only the dragged group changes. Draw everything else from a cached layer.
+- Prepare piece shadows in advance instead of computing them during a drag.
 
 **Compose**
-- Đọc vị trí thay đổi liên tục trong giai đoạn vẽ, không làm cả màn hình dựng lại.
-- Bàn chơi là một vùng vẽ duy nhất, không tạo mỗi mảnh một composable.
+- Read values that change constantly in the drawing phase, so that the whole screen does not recompose.
+- The board is one drawing surface. Do not create a composable for each piece.
 
-**Luật game**
-- Khi thả tay chỉ xét các mảnh kề với khối vừa thả, không xét mọi cặp mảnh.
+**Game rules**
+- On release, check only the neighbours of the released group, not every pair of pieces.
 
-## Cách đo
-| Công cụ | Dùng để |
+## How to measure
+| Tool | Purpose |
 |---|---|
-| `adb shell dumpsys gfxinfo ozu.puzzle` | Đếm khung hình chậm |
-| Android Studio Profiler | Bộ nhớ, CPU |
-| Macrobenchmark | Mở app, kéo thả tự động. Thêm khi có bàn chơi |
-| Play Console → Android vitals | Crash, treo app của người dùng thật |
+| `adb shell dumpsys gfxinfo ozu.puzzle` | Count slow frames |
+| Android Studio Profiler | Memory, CPU |
+| Macrobenchmark | Automated start-up and dragging. Add it once the board exists |
+| Play Console > Android vitals | Crashes and freezes of real users |
 
-PR thay đổi cách vẽ hoặc xử lý ảnh phải ghi số đo trước và sau.
+Pull requests that change drawing or picture handling must include measurements from before and after.
 
-## Kết quả đo
-| Ngày | Phiên bản | Máy | Mảnh | Kết quả |
+## Results
+| Date | Version | Device | Pieces | Result |
 |---|---|---|---|---|
-| – | – | – | – | Chưa đo |
+| - | - | - | - | Not measured yet |

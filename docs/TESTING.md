@@ -1,25 +1,25 @@
-# Kiểm thử
+# Testing
 
-## Các loại test
-| Loại | Vị trí | Dùng cho | Chạy | CI |
+## Test types
+| Type | Location | Used for | Command | CI |
 |---|---|---|---|---|
-| Unit | `src/test` | Luật game, ViewModel, dữ liệu | `./gradlew test` | Có |
-| Thiết bị | `src/androidTest` | Giao diện, thao tác, lưu dữ liệu | `./gradlew connectedDebugAndroidTest` | Có, trên API 24 và 36 |
-| Lint, ktlint | – | Lỗi Android, định dạng code | `./gradlew check` | Có |
-| Thủ công | Máy thật | Cảm giác kéo thả, độ mượt | Danh sách bên dưới | – |
+| Unit | `src/test` | Game rules, ViewModels, data | `./gradlew test` | Yes |
+| Device | `src/androidTest` | UI, gestures, saved data | `./gradlew connectedDebugAndroidTest` | Yes, on API 24 and 36 |
+| Lint, ktlint | - | Android problems, formatting | `./gradlew check` | Yes |
+| Manual | Real device | Feel of dragging, smoothness | Checklist below | - |
 
-Phần lớn test nên là unit test trong `core:engine`, vì chạy nhanh và không cần thiết bị. Test thiết bị chỉ dành cho thứ bắt buộc phải có Android.
+Most tests should be unit tests in `core:engine`, because they are fast and need no device. Use device tests only for things that require Android.
 
-## Quy định
-- Logic mới phải có unit test, gồm giá trị biên và dữ liệu sai.
-- Sửa lỗi phải kèm test tái hiện lỗi đó: test thất bại trước khi sửa, đạt sau khi sửa.
-- Test không phụ thuộc mạng, giờ hệ thống hoặc thứ tự chạy. Xáo trộn phải nhận seed, thời gian phải truyền từ ngoài vào.
-- Không tắt, xóa hoặc nới lỏng test chỉ để CI đạt.
-- Test lúc đạt lúc không là lỗi, phải sửa nguyên nhân, không chạy lại cho qua.
-- Không đặt mục tiêu phần trăm coverage. Mọi luật trong [GAME_DESIGN.md](GAME_DESIGN.md) phải có test.
+## Rules
+- New logic needs unit tests, including boundary values and invalid data.
+- A bug fix needs a test that reproduces the bug: it fails before the fix and passes after it.
+- Tests must not depend on the network, the system clock or execution order. Shuffling takes a seed, and time is passed in from outside.
+- Do not disable, delete or loosen tests just to make CI pass.
+- A test that passes only sometimes is a bug. Fix the cause instead of running it again.
+- There is no coverage percentage target. Every rule in [GAME_DESIGN.md](GAME_DESIGN.md) must have a test.
 
-## Cách viết
-Tên test mô tả kết quả. Nội dung chia ba phần: chuẩn bị, thực hiện, kiểm tra.
+## Writing tests
+The test name describes the result. The body has three parts: prepare, act, check.
 
 ```kotlin
 @Test
@@ -30,60 +30,61 @@ fun `landscape image gets more columns than rows`() {
 }
 ```
 
-- Test thiết bị đặt tên kiểu `appOpensOnHomeScreen`, vì Android dưới API 30 không hỗ trợ tên có dấu cách.
-- Tìm thành phần giao diện theo chữ lấy từ resource hoặc theo `contentDescription`, không viết cứng chữ của một ngôn ngữ.
-- Dùng đối tượng giả tự viết thay cho thư viện mock khi có thể.
+- Device tests use names such as `appOpensOnHomeScreen`, because Android below API 30 does not support names with spaces.
+- Find UI elements by text from resources or by `contentDescription`. Do not hard-code text in one language, except in tests that check a translation.
+- Prefer hand-written fakes to a mocking library.
 
-## Cần test gì theo chức năng
-Mã chức năng xem ở [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
+## Required cases by feature
+Feature IDs are defined in [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
 
-| Mã | Trường hợp cần có |
+| ID | Required cases |
 |---|---|
-| B1 Cắt mảnh | Đủ số mảnh. Khớp lồi và lõm của hai mảnh kề nhau trùng nhau. Mảnh viền có cạnh phẳng. Cùng seed cho cùng kết quả |
-| B2 Xáo trộn, kéo thả | Không mảnh nào nằm ngoài vùng cho phép. Mảnh được chọn là mảnh trên cùng. Nhả tay ngoài màn hình không mất mảnh |
-| B3 Tự hút | Ngay trong, đúng bằng và ngay ngoài ngưỡng. Không hút hai mảnh không kề nhau |
-| B4 Gộp nhóm | Ghép hai nhóm. Một lần thả nối nhiều nhóm. Kéo nhóm giữ nguyên khoảng cách |
-| B5 Zoom | Giới hạn nhỏ nhất và lớn nhất. Điểm giữa hai ngón tay không bị trôi. Ngưỡng hút đúng ở mọi mức zoom |
-| B6 Hoàn thành | Chỉ báo một lần, khi mọi mảnh thuộc một nhóm |
-| B8 Tự lưu | Lưu rồi mở lại giống hệt. File hỏng hoặc thiếu không làm app crash. Đọc được dữ liệu của bản cũ |
-| P8 Quảng cáo | Không tải được quảng cáo vẫn chơi bình thường. Chỉ nhận thưởng khi xem xong |
+| B1 Cutting | The number of pieces is correct. Tab and socket of neighbouring pieces match. Border pieces have flat edges. The same seed gives the same result |
+| B2 Shuffling, dragging | No piece lies outside the allowed area. The topmost piece is selected. Releasing outside the screen does not lose a piece |
+| B3 Snapping | Just inside, exactly at and just outside the limit. Pieces that are not neighbours never snap |
+| B4 Grouping | Two groups join. One release joins several groups. Dragging a group keeps its layout |
+| B5 Zooming | Minimum and maximum limits. The point between the fingers does not drift. The snapping limit is correct at every zoom level |
+| B6 Completion | Reported once, when all pieces are in one group |
+| B8 Autosave | Saving and reopening gives an identical game. A damaged or missing file does not crash the app. Data from older versions can be read |
+| P8 Ads | The game works when no ad loads. The reward is given only after the ad is finished |
+| P10 Languages | Every supported language is complete and offered by the system |
 
-## Thiết bị cần kiểm tra
-| Nhóm | Cấu hình | Khi nào |
+## Devices
+| Group | Configuration | When |
 |---|---|---|
-| Android thấp nhất | API 24 | Mỗi lần phát hành |
-| Android mới nhất | API 36 | Mỗi lần phát hành |
-| Máy yếu | RAM 2–3 GB, máy thật | Hết mỗi giai đoạn từ 2 trở đi |
-| Máy thường dùng | Điện thoại của chủ dự án | Mỗi chức năng mới |
-| Máy tính bảng | Từ 600dp | Trước closed test |
+| Lowest Android version | API 24 | Every release |
+| Latest Android version | API 36 | Every release |
+| Low-end device | Real device with 2-3 GB of RAM | At the end of every phase from phase 2 |
+| Everyday device | The owner's phone | Every new feature |
+| Tablet | 600dp and wider | Before the closed test |
 
-CI chạy test thiết bị trên máy ảo API 24 và API 36 cho mỗi PR có thay đổi code. Chưa chạy trên máy thật.
+CI runs the device tests on API 24 and API 36 emulators for every pull request that changes code. The app has not been tested on a real device yet.
 
-## Kiểm tra thủ công trước khi phát hành
-**Cài đặt và vòng đời**
-- [ ] Cài mới và cập nhật từ bản cũ, tiến độ còn nguyên
-- [ ] Xoay màn hình, chuyển app, tắt hẳn rồi mở lại khi đang chơi
-- [ ] Có cuộc gọi hoặc khóa màn hình khi đang kéo mảnh
+## Manual checklist before a release
+**Installation and lifecycle**
+- [ ] Fresh install, and update from the previous version with progress intact
+- [ ] Rotate the screen, switch apps, and close and reopen the app during a game
+- [ ] Receive a call or lock the screen while dragging a piece
 
-**Chơi**
-- [ ] Xếp xong một ảnh ở mức ít mảnh nhất và nhiều mảnh nhất
-- [ ] Kéo và zoom mượt trên máy yếu
-- [ ] Chạm nhiều ngón cùng lúc không làm mất mảnh
+**Gameplay**
+- [ ] Complete a picture with the smallest and the largest number of pieces
+- [ ] Dragging and zooming are smooth on a low-end device
+- [ ] Touching with several fingers at once does not lose pieces
 
-**Giao diện**
-- [ ] Chế độ sáng và tối, cỡ chữ 200%
-- [ ] Mọi ngôn ngữ phát hành, màn hình nhỏ và ngang
+**Interface**
+- [ ] Light and dark themes, font size at 200%
+- [ ] Languages with long text, right-to-left languages, small and landscape screens
 
-**Mạng và quảng cáo**
-- [ ] Không có mạng: chơi và lưu bình thường
-- [ ] Quảng cáo không hiện khi đang xếp
+**Network and ads**
+- [ ] Without a connection, playing and saving work normally
+- [ ] No ads appear during a game
 
-## Khi gặp lỗi
-Tạo GitHub Issue bằng tiếng Anh, gồm: các bước tái hiện, kết quả mong đợi, kết quả thực tế, máy và phiên bản Android, phiên bản app, ảnh hoặc video.
+## Reporting bugs
+Open a GitHub issue in English with the steps to reproduce, expected result, actual result, device and Android version, app version, and a screenshot or video.
 
-| Mức | Ví dụ | Xử lý |
+| Severity | Example | Action |
 |---|---|---|
-| Nghiêm trọng | Crash, mất tiến độ | Sửa ngay, chặn phát hành |
-| Cao | Không ghép được mảnh, giật nặng | Sửa trước khi phát hành |
-| Trung bình | Lỗi hiển thị, sai bản dịch | Xếp vào giai đoạn hiện tại |
-| Thấp | Lệch vài pixel | Sửa khi tiện |
+| Critical | Crash, lost progress | Fix immediately, blocks the release |
+| High | Pieces do not join, heavy stutter | Fix before the release |
+| Medium | Layout problem, wrong translation | Plan it in the current phase |
+| Low | A few pixels out of place | Fix when convenient |

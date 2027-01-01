@@ -6,7 +6,7 @@ import androidx.compose.ui.text.font.FontWeight
 
 private val Default = Typography()
 
-// Cỡ chữ của Material 3 đã khớp docs/THEME.md, chỉ cần đổi độ đậm.
+// Material 3 text sizes already match docs/THEME.md, so only the weights change.
 internal val PuzzleTypography =
     Typography(
         headlineSmall = Default.headlineSmall.copy(fontWeight = FontWeight.SemiBold),
@@ -14,5 +14,5 @@ internal val PuzzleTypography =
         labelLarge = Default.labelLarge.copy(fontWeight = FontWeight.SemiBold)
     )
 
-/** Chữ số đều nhau, để đồng hồ không bị nhảy khi số thay đổi. */
+/** Digits of equal width, so the timer does not jump when the numbers change. */
 fun TextStyle.withTabularNumbers(): TextStyle = copy(fontFeatureSettings = "tnum")

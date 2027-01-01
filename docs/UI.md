@@ -1,87 +1,87 @@
-# Giao diện
+# User interface
 
-Màu, chữ và khoảng cách xem ở [THEME.md](THEME.md). Icon xem ở [ICONS.md](ICONS.md).
+Colours, type and spacing are in [THEME.md](THEME.md). Icons are in [ICONS.md](ICONS.md).
 
-## Nguyên tắc
-1. **Bàn chơi là trung tâm.** Ảnh và mảnh ghép nổi bật nhất, nút bấm chỉ hỗ trợ.
-2. **Dùng được bằng một tay.** Nút chính nằm ở nửa dưới màn hình.
-3. **Thư giãn.** Ít chữ, ít thông báo, không hối thúc.
-4. **Không mất công sức của người chơi.** Thao tác xóa tiến độ phải hỏi lại.
+## Principles
+1. **The board comes first.** The picture and pieces stand out, and buttons only support them.
+2. **One-handed use.** Main buttons are in the lower half of the screen.
+3. **Relaxing.** Little text, few notifications, no pressure.
+4. **Never lose the player's work.** Ask before any action that deletes progress.
 
-## Các màn hình
-| Màn hình | Nội dung | Module | Giai đoạn |
+## Screens
+| Screen | Content | Module | Phase |
 |---|---|---|---|
-| Trang chính | Ván đang chơi dở, nút chơi, vào thư viện | `feature:home` | 1, hoàn thiện ở 3 |
-| Thư viện | Lưới ảnh theo danh mục, dấu đang chơi và đã xong | `feature:gallery` | 3 |
-| Chọn độ khó | Xem trước ảnh, chọn số mảnh | `feature:gallery` | 3 |
-| Bàn chơi | Mảnh ghép, thanh công cụ | `feature:game` | 2 |
-| Hoàn thành | Ảnh đầy đủ, thời gian, chơi tiếp | `feature:game` | 3 |
-| Cài đặt | Âm thanh, rung, màu nền, tính giờ, riêng tư | `feature:settings` | 3 |
+| Home | Game in progress, play button, link to the library | `feature:home` | 1, completed in 3 |
+| Library | Picture grid by category, in-progress and completed marks | `feature:gallery` | 3 |
+| Difficulty | Picture preview, number of pieces | `feature:gallery` | 3 |
+| Board | Pieces, toolbar | `feature:game` | 2 |
+| Completed | Full picture, time, next game | `feature:game` | 3 |
+| Settings | Sound, vibration, background, timer, language, privacy | `feature:settings` | 3 |
 
 ```
-Trang chính ─┬─ Chơi tiếp ─────────────────► Bàn chơi ──► Hoàn thành
-             ├─ Thư viện ──► Chọn độ khó ──►    ▲             │
-             │      ▲                                        │
-             │      └──────────── Chọn ảnh khác ◄────────────┘
-             └─ Cài đặt
+Home -+- Continue ----------------------> Board --> Completed
+      +- Library --> Difficulty --------> Board        |
+      |     ^                                          |
+      |     +------------- Another picture <-----------+
+      +- Settings
 ```
 
-## Bàn chơi
+## Board
 ```
-┌──────────────────────────┐
-│ ←      12/24      ⏸   ⋮ │  Thanh trên: thoát, tiến độ, tạm dừng, menu
-│                          │
-│      Vùng xếp hình       │  Chiếm toàn bộ phần còn lại
-│                          │
-├──────────────────────────┤
-│   Ảnh mẫu  Gợi ý  Viền   │  Công cụ, trong tầm ngón cái
-└──────────────────────────┘
++--------------------------+
+| Back    12/24   Pause  : |  Top bar: leave, progress, pause, menu
+|                          |
+|      Puzzle area         |  Takes all remaining space
+|                          |
++--------------------------+
+|   Preview  Hint  Edges   |  Tools, within reach of the thumb
++--------------------------+
 ```
 
-| Thao tác | Kết quả |
+| Gesture | Result |
 |---|---|
-| Kéo một mảnh | Di chuyển mảnh hoặc nhóm đã ghép, đưa lên trên cùng |
-| Kéo vùng trống | Di chuyển bàn chơi |
-| Chụm hai ngón | Phóng to, thu nhỏ quanh điểm giữa hai ngón |
-| Chạm hai lần vào vùng trống | Xem vừa toàn bộ bàn chơi |
-| Nút Back | Lưu và thoát, không hỏi |
+| Drag a piece | Move the piece or its group and bring it to the front |
+| Drag an empty area | Pan the board |
+| Pinch with two fingers | Zoom around the point between the fingers |
+| Double-tap an empty area | Fit the whole board on screen |
+| Back button | Save and leave without asking |
 
-- Không đặt quảng cáo trên bàn chơi.
-- Ngón tay che mất mảnh nhỏ, nên vùng chạm của mảnh tối thiểu 48dp dù mảnh vẽ nhỏ hơn.
+- Never place ads on the board.
+- Fingers cover small pieces, so the touch area of a piece is at least 48dp even when the piece is drawn smaller.
 
-## Trạng thái bắt buộc
-Mỗi màn hình có dữ liệu phải xử lý đủ: **đang tải**, **trống**, **lỗi** (kèm nút thử lại), **có dữ liệu**.
+## Required states
+Every screen that shows data must handle **loading**, **empty**, **error** (with a retry button) and **content**.
 
-## Kích thước màn hình
-- Thiết kế cho chiều rộng từ 360dp, kiểm tra thêm ở 320dp.
-- Lưới ảnh dùng `GridCells.Adaptive`, không cố định số cột.
-- Bàn chơi hoạt động ở cả dọc và ngang. App target API 36, nên trên màn hình lớn hệ thống có thể bỏ qua việc khóa hướng xoay.
-- Nội dung vẽ tràn viền, dùng `WindowInsets` để nút không bị thanh hệ thống che.
+## Screen sizes
+- Design for a width of 360dp and above, and also check 320dp.
+- Picture grids use `GridCells.Adaptive`, not a fixed number of columns.
+- The board works in portrait and landscape. The app targets API 36, so the system may ignore orientation locks on large screens.
+- Content draws edge to edge. Use `WindowInsets` so that system bars do not cover buttons.
 
-## Chuyển động
-| Loại | Thời lượng |
+## Motion
+| Type | Duration |
 |---|---|
-| Nhấn nút, mảnh hút vào vị trí | 100–150 ms |
-| Chuyển màn hình | 200–300 ms |
-| Chúc mừng hoàn thành | Tối đa 2 giây, bỏ qua được |
+| Button press, piece snapping | 100-150 ms |
+| Screen change | 200-300 ms |
+| Completion celebration | At most 2 seconds, can be skipped |
 
-Khi người dùng tắt hiệu ứng trong hệ thống, bỏ các chuyển động trang trí.
+Remove decorative motion when the user turns off animations in the system settings.
 
-## Khả năng tiếp cận
-- Vùng chạm tối thiểu **48×48dp**.
-- Tương phản chữ tối thiểu **4,5:1**, icon và viền quan trọng **3:1**.
-- Không dùng riêng màu sắc để báo trạng thái, phải kèm icon hoặc chữ.
-- Icon bấm được phải có `contentDescription`. Icon trang trí để `null`.
-- Không vỡ giao diện khi cỡ chữ hệ thống là 200%.
+## Accessibility
+- Touch areas are at least **48x48dp**.
+- Contrast is at least **4.5:1** for text and **3:1** for icons and important borders.
+- Never use colour alone to show a state. Add an icon or text.
+- Icons that can be pressed need a `contentDescription`. Decorative icons use `null`.
+- The layout still works with the system font size at 200%.
 
-## Chữ và ngôn ngữ
-- Câu ngắn, thân thiện. Nút bắt đầu bằng động từ: "Chơi tiếp", không phải "OK".
-- App hỗ trợ nhiều ngôn ngữ. Cách đặt tên, dịch và chừa chỗ cho chữ xem ở [I18N.md](I18N.md).
+## Text and languages
+- Keep sentences short and friendly. Buttons start with a verb: "Continue playing", not "OK".
+- The app supports many languages. Naming, translation and space for longer text are covered in [I18N.md](I18N.md).
 
-## Kiểm tra trước khi mở PR có giao diện
-- [ ] Chế độ sáng và tối
-- [ ] Tiếng Anh, tiếng Việt và ngôn ngữ có chữ dài nhất
-- [ ] Cỡ chữ 200%
-- [ ] Màn hình 360dp và màn hình ngang
-- [ ] Có `@Preview` cho trạng thái chính
-- [ ] Ảnh chụp trước và sau trong mô tả PR
+## Checklist for pull requests that change the UI
+- [ ] Light and dark themes
+- [ ] English, a language with long text and a right-to-left language
+- [ ] Font size at 200%
+- [ ] 360dp screen and landscape
+- [ ] `@Preview` for the main states
+- [ ] Before and after screenshots in the pull request

@@ -1,71 +1,71 @@
-# Luật chơi
+# Game rules
 
-Mô tả game hoạt động thế nào. Code trong `core:engine` phải theo file này, và mỗi luật có unit test. Các con số là giá trị ban đầu, điều chỉnh sau khi chơi thử trên máy thật rồi cập nhật lại đây.
+This document describes how the game works. Code in `core:engine` must follow it, and every rule needs a unit test. The numbers are starting values. Tune them after playing on real devices, then update them here.
 
-## Một ván chơi
-1. Chọn ảnh và số mảnh.
-2. Ảnh được cắt, các mảnh rải ngẫu nhiên trên bàn chơi.
-3. Kéo các mảnh lại gần nhau, đúng vị trí thì chúng tự dính.
-4. Mọi mảnh thành một khối thì hoàn thành.
+## A game
+1. Choose a picture and a number of pieces.
+2. The picture is cut, and the pieces are scattered randomly over the board.
+3. Drag pieces close to each other. They join when they are in the right place.
+4. The game is complete when all pieces form one group.
 
-Không thua, không giới hạn thời gian hay lượt đi.
+There is no losing, no time limit and no move limit.
 
-## Lưới mảnh
-- Số hàng và cột chọn theo tỷ lệ ảnh để mảnh gần vuông, tối thiểu 2×2. Đã có trong `PuzzleGrid`.
-- Số mảnh thật có thể lệch nhẹ so với mức chọn. Luôn hiển thị **số thật**.
+## Piece grid
+- Rows and columns follow the picture ratio so that pieces are nearly square, with at least 2x2. `PuzzleGrid` already implements this.
+- The real number of pieces may differ slightly from the chosen level. Always show the **real number**.
 
-| Mức | Số mảnh mục tiêu |
+| Level | Target pieces |
 |---|---|
-| Rất dễ | 24 |
-| Dễ | 48 |
-| Vừa | 96 |
-| Khó | 150 |
-| Rất khó | 216 |
-| Chuyên gia | 300 |
+| Very easy | 24 |
+| Easy | 48 |
+| Medium | 96 |
+| Hard | 150 |
+| Very hard | 216 |
+| Expert | 300 |
 
-## Hình mảnh
-- Mỗi cạnh chung có một khớp: một bên lồi, bên kia lõm, hai đường cắt trùng khít.
-- Cạnh ngoài cùng của ảnh là cạnh phẳng.
-- Hướng khớp, vị trí và độ lớn thay đổi nhẹ theo **seed**. Cùng ảnh, cùng lưới, cùng seed luôn cho cùng kết quả.
-- Khớp cao khoảng 20–25% cạnh mảnh, không chạm khớp của cạnh bên.
+## Piece shape
+- Every shared edge has one joint: a tab on one side and a matching socket on the other. Both cut lines are identical.
+- Edges on the border of the picture are flat.
+- The direction, position and size of each joint vary slightly with the **seed**. The same picture, grid and seed always give the same result.
+- A joint is about 20-25% of the piece side high and never touches the joint of a neighbouring edge.
 
-## Tọa độ
-- Vị trí mảnh lưu theo **tọa độ bàn chơi**, không theo pixel màn hình. Zoom và di chuyển bàn chơi không làm đổi vị trí mảnh.
-- Bàn chơi lớn hơn ảnh đã ghép để có chỗ rải mảnh.
+## Coordinates
+- Piece positions are stored in **board coordinates**, not screen pixels. Zooming and panning never change them.
+- The board is larger than the finished picture, to leave room for scattered pieces.
 
-## Xáo trộn
-- Mảnh rải đều trong bàn chơi theo seed, không mảnh nào nằm ngoài.
-- Không có hai mảnh kề nhau nằm sẵn trong ngưỡng hút.
-- Mảnh **không xoay**. Xoay mảnh là chức năng C4, để sau.
+## Shuffling
+- Pieces are spread over the board using the seed, and none lies outside it.
+- No two neighbouring pieces start within snapping distance.
+- Pieces do **not rotate**. Rotation is feature C4, for later.
 
-## Kéo thả
-- Chạm chọn mảnh trên cùng tại điểm đó, tính theo hình mảnh và vùng chạm tối thiểu 48dp.
-- Mảnh đang kéo nằm trên cùng. Nhóm đã ghép di chuyển như một khối.
-- Thả ngoài biên thì mảnh được đưa về mép trong của bàn chơi.
+## Dragging
+- A touch selects the topmost piece at that point, based on the piece shape and a minimum touch area of 48dp.
+- The dragged piece is drawn on top. A joined group moves as one.
+- A piece released outside the board returns to just inside its edge.
 
-## Hút và gộp nhóm
-- Chỉ xét khi **thả tay**, và chỉ giữa hai mảnh **kề nhau trong ảnh gốc**.
-- Hút khi độ lệch so với vị trí đúng nhỏ hơn hoặc bằng ngưỡng. Ngưỡng là giá trị nhỏ hơn giữa 25% cạnh mảnh và 24dp trên màn hình.
-- Khối vừa thả dịch tới khối đứng yên. Ngưỡng và hướng dịch không phụ thuộc thứ tự mảnh.
-- Một lần thả có thể nối nhiều khối. Sau khi nối, xét lại đến khi không còn khối nào nối được.
-- Đã ghép thì không tách ra.
-- Khối có thể ghép ở bất kỳ đâu, không cần đặt đúng chỗ trên bàn chơi.
+## Snapping and grouping
+- Snapping is checked only **on release**, and only between pieces that are **neighbours in the original picture**.
+- Pieces snap when the distance from the correct position is less than or equal to the limit. The limit is the smaller of 25% of the piece side and 24dp on screen.
+- The released group moves to the group that stands still. The limit and direction do not depend on piece order.
+- One release can join several groups. After joining, check again until no more groups can be joined.
+- Joined pieces cannot be separated.
+- Groups can be built anywhere on the board, not only at a fixed position.
 
-## Hoàn thành
-- Khi chỉ còn một khối chứa mọi mảnh, báo hoàn thành đúng một lần.
-- Tiến độ = `(số mảnh − số khối) / (số mảnh − 1)`. Lúc đầu là 0%, khi xong là 100%.
+## Completion
+- When one group contains all pieces, report completion exactly once.
+- Progress = `(pieces - groups) / (pieces - 1)`. It is 0% at the start and 100% at the end.
 
-## Thời gian
-- Chạy từ lần kéo đầu tiên. Dừng khi tạm dừng, thoát hoặc app xuống nền.
-- Chế độ không tính giờ: không hiện và không lưu thời gian.
+## Timer
+- It starts with the first drag. It stops when the game is paused, when the player leaves, or when the app goes to the background.
+- In the mode without a timer, time is neither shown nor saved.
 
-## Gợi ý
-- Làm nổi bật hai mảnh kề nhau chưa ghép, không tự ghép thay người chơi.
-- Ưu tiên khối lớn nhất. Xem ảnh mẫu luôn miễn phí.
+## Hints
+- A hint highlights two neighbouring pieces that are not joined yet. It does not join them for the player.
+- The largest group has priority. Viewing the full picture is always free.
 
-## Lưu ván
-- Lưu sau mỗi lần thả và khi app xuống nền.
-- Nội dung: phiên bản dữ liệu, mã ảnh, lưới, seed, vị trí và thành phần từng khối, thời gian. **Không** lưu hình mảnh, vì tạo lại được từ seed.
-- Ghi vào file tạm rồi mới thay file cũ, để không hỏng dữ liệu khi app bị tắt giữa chừng.
-- Dữ liệu hỏng thì báo và cho chơi lại từ đầu, không crash.
-- Đổi thuật toán cắt mảnh phải tăng phiên bản dữ liệu và vẫn mở được ván cũ.
+## Saved games
+- Save after every release and when the app goes to the background.
+- Content: data version, picture ID, grid, seed, position and members of each group, and time. Do **not** save piece shapes, because the seed recreates them.
+- Write to a temporary file and then replace the old one, so that a sudden stop does not damage the data.
+- If the data is damaged, tell the player and offer to start again. Never crash.
+- A change to the cutting algorithm must raise the data version and still open old games.

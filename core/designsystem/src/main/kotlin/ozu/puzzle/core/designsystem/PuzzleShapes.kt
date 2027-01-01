@@ -6,8 +6,8 @@ import androidx.compose.ui.unit.dp
 
 internal val PuzzleShapes =
     Shapes(
-        // Thẻ
+        // Cards
         medium = RoundedCornerShape(16.dp),
-        // Hộp thoại
+        // Dialogs
         extraLarge = RoundedCornerShape(24.dp)
     )

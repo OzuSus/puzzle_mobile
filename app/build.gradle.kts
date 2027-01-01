@@ -11,7 +11,7 @@ android {
         versionName = "0.1.0"
     }
 
-    // CI truyền khóa ký qua biến môi trường; không có thì bản release không được ký.
+    // CI passes the signing key through environment variables. Without it, the release build is unsigned.
     val keystorePath = providers.environmentVariable("KEYSTORE_PATH").orNull
     if (keystorePath != null) {
         signingConfigs.create("release") {
@@ -23,20 +23,20 @@ android {
     }
 
     androidResources {
-        // Tạo danh sách ngôn ngữ từ các thư mục values-*, để Android 13+ cho chọn ngôn ngữ riêng cho app.
+        // Builds the language list from the values-* folders, so Android 13+ can offer a per-app language.
         generateLocaleConfig = true
     }
 
     bundle {
         language {
-            // Người chơi có thể chọn ngôn ngữ khác ngôn ngữ của máy, nên gói cài đặt phải có đủ.
+            // Players may pick a language other than the device language, so the package must contain all of them.
             enableSplit = false
         }
     }
 
     buildTypes {
         debug {
-            // Thêm en-XA (chữ dài) và ar-XB (phải sang trái) để thử giao diện.
+            // Adds en-XA (long text) and ar-XB (right to left) for layout checks.
             isPseudoLocalesEnabled = true
         }
         release {

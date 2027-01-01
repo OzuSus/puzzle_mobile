@@ -1,166 +1,166 @@
-# Tổng quan dự án
+# Project overview
 
-File này trả lời: làm game gì, cho ai, cần những chức năng nào và làm theo thứ tự nào. Khi phạm vi thay đổi, cập nhật file này trước rồi mới viết code.
+This document explains what the game is, who it is for, which features it needs and in which order they are built. When the scope changes, update this file before writing code.
 
-## 1. Mục tiêu
-- Làm game **xếp hình (jigsaw)** cho Android: ảnh bị cắt thành nhiều mảnh, người chơi ghép lại thành ảnh hoàn chỉnh.
-- Phát hành trên **Google Play** và có thu nhập từ **quảng cáo** mà không phá trải nghiệm chơi.
-- Chơi được **không cần mạng** và **không cần tài khoản**.
+## 1. Goals
+- Build a **jigsaw puzzle** game for Android: a picture is cut into pieces, and the player puts it back together.
+- Release it on **Google Play** and earn income from **ads** without spoiling the game.
+- Let people play **without an internet connection** and **without an account**.
 
-**Người chơi hướng tới:** từ 13 tuổi trở lên, muốn thư giãn bằng điện thoại. Không nhắm tới trẻ em vì quy định quảng cáo chặt hơn nhiều.
+**Target players:** people aged 13 and over who want to relax on their phone. The game does not target children, because ad rules for them are much stricter.
 
-**Dự án thành công khi:**
-1. Người chơi xếp xong một ảnh mà không gặp lỗi hay mất tiến độ.
-2. App được phát hành công khai trên Google Play.
-3. Người chơi quay lại chơi tiếp, và quảng cáo tạo ra thu nhập.
+**The project succeeds when:**
+1. Players can complete a picture without errors or lost progress.
+2. The app is publicly available on Google Play.
+3. Players come back to play again, and ads generate income.
 
-## 2. Web mẫu: Jigidi
-- Trang chủ: <https://www.jigidi.com/>
-- Puzzle mẫu: [nices](https://www.jigidi.com/solve/6sj9kecz/nices/), 589 mảnh (31×19), tạo bởi Ozu
-- Hướng dẫn chính thức: [How to use Jigidi](https://www.jigidi.com/a/using-jigidi/)
+## 2. Reference site: Jigidi
+- Home page: <https://www.jigidi.com/>
+- Sample puzzle: [nices](https://www.jigidi.com/solve/6sj9kecz/nices/), 589 pieces (31x19), created by Ozu
+- Official guide: [How to use Jigidi](https://www.jigidi.com/a/using-jigidi/)
 
-Chỉ tham khảo **cách chơi**. Không dùng tên, logo, ảnh, mã nguồn hoặc sao chép giao diện của Jigidi, xem [CONTENT_POLICY.md](CONTENT_POLICY.md).
+Only the **way of playing** is used as a reference. Do not use Jigidi's name, logo, images or source code, and do not copy its interface. See [CONTENT_POLICY.md](CONTENT_POLICY.md).
 
-### Chức năng vốn có của web mẫu
-Ghi nhận ngày 01/01/2027 từ trang chơi và trang hướng dẫn của Jigidi.
+### Existing features of the reference site
+Recorded on 1 January 2027 from the Jigidi player and help pages.
 
-| Chức năng trên Jigidi | Dự án này |
+| Jigidi feature | This project |
 |---|---|
-| Mảnh có khớp, rải khắp bàn chơi | Có |
-| Phóng to, thu nhỏ, toàn màn hình | Có, bằng thao tác hai ngón tay |
-| [Đổi số mảnh](https://www.jigidi.com/a/change-number-of-pieces/) | Có, chọn trước khi chơi |
-| [Tự lưu tiến độ](https://www.jigidi.com/a/saving-progress/) (cần tài khoản và mạng) | Có, lưu ngay trên máy |
-| Đồng hồ, tạm dừng | Có |
-| [Zen mode](https://www.jigidi.com/a/zen-mode/): chơi không tính giờ | Có |
-| [Đổi màu nền](https://www.jigidi.com/a/change-background-color/) | Có |
-| [Chấm ở mép màn hình chỉ mảnh nằm ngoài](https://www.jigidi.com/a/missing-pieces/) | Có |
-| Âm thanh bật, tắt | Có |
-| Danh mục, lọc theo số mảnh, tìm kiếm | Danh mục và lọc; tìm kiếm để sau |
-| [Dấu đã xong, đang chơi, yêu thích](https://www.jigidi.com/a/symbols-displayed-on-puzzles/) | Có |
-| Puzzle mỗi ngày | Có, ở giai đoạn tăng trưởng |
-| Tạo puzzle từ ảnh riêng | Có, ảnh chỉ nằm trên máy |
-| Gói trả phí tắt quảng cáo ([Plus](https://www.jigidi.com/plus.php)) | Có thể có, mua một lần |
-| Tài khoản, bình luận, theo dõi, bảng xếp hạng, đăng ảnh công khai | Không làm ở bản đầu |
+| Interlocking pieces scattered over the board | Yes |
+| Zoom in, zoom out, full screen | Yes, with two-finger gestures |
+| [Change the number of pieces](https://www.jigidi.com/a/change-number-of-pieces/) | Yes, chosen before playing |
+| [Automatic saving](https://www.jigidi.com/a/saving-progress/) (needs an account and a connection) | Yes, saved on the device |
+| Timer and pause | Yes |
+| [Zen mode](https://www.jigidi.com/a/zen-mode/): play without a timer | Yes |
+| [Change the background colour](https://www.jigidi.com/a/change-background-color/) | Yes |
+| [Dots at the screen edge that point to off-screen pieces](https://www.jigidi.com/a/missing-pieces/) | Yes |
+| Sound on and off | Yes |
+| Categories, filter by piece count, search | Categories and filter. Search comes later |
+| [Solved, in progress and bookmark marks](https://www.jigidi.com/a/symbols-displayed-on-puzzles/) | Yes |
+| Daily puzzle | Yes, in the growth phase |
+| Create a puzzle from a personal picture | Yes, the picture stays on the device |
+| Paid plan without ads ([Plus](https://www.jigidi.com/plus.php)) | Optional, as a one-time purchase |
+| Accounts, comments, following, leaderboards, public uploads | Not in the first version |
 
-### Khác biệt chính
-| | Jigidi | Dự án này |
+### Main differences
+| | Jigidi | This project |
 |---|---|---|
-| Nền tảng | Trình duyệt | App Android |
-| Lưu tiến độ | Cần tài khoản | Không cần |
-| Không có mạng | Có thể mất tiến độ | Chơi và lưu bình thường |
-| Số mảnh | Có puzzle trên 500 mảnh | 24–300, hợp màn hình điện thoại |
+| Platform | Browser | Android app |
+| Saving progress | Needs an account | No account needed |
+| No connection | Progress may be lost | Playing and saving work normally |
+| Piece count | Some puzzles exceed 500 pieces | 24-300, suited to phone screens |
 
-## 3. Danh sách chức năng
-| Mức | Ý nghĩa |
+## 3. Features
+| Level | Meaning |
 |---|---|
-| **Bắt buộc có** | Thiếu thì không chơi được, hoặc không được phép phát hành |
-| **Phải có** | Thiếu thì chưa đủ tốt để ra bản 1.0 |
-| **Nên có** | Tăng chất lượng rõ rệt. Có thể lùi lại nếu trễ |
-| **Có thể có** | Ý tưởng cho sau khi phát hành, chỉ làm khi có nhu cầu thật |
+| **Mandatory** | Without it the game cannot be played or may not be released |
+| **Required for 1.0** | Without it the app is not good enough for version 1.0 |
+| **Recommended** | Clearly improves quality. May move back if time is short |
+| **Optional** | Ideas for after the release, built only when players need them |
 
-### Bắt buộc có
-| Mã | Chức năng | Giai đoạn |
+### Mandatory
+| ID | Feature | Phase |
 |---|---|---|
-| B1 | Cắt ảnh thành mảnh có khớp, số hàng và cột hợp tỷ lệ ảnh | 2 |
-| B2 | Xáo trộn, kéo thả mảnh | 2 |
-| B3 | Tự hút khi hai mảnh đúng vị trí ở gần nhau | 2 |
-| B4 | Mảnh đã ghép di chuyển cùng nhau | 2 |
-| B5 | Phóng to, thu nhỏ, di chuyển bàn chơi | 2 |
-| B6 | Nhận biết hoàn thành | 2 |
-| B7 | Ảnh có sẵn, có giấy phép thương mại | 3 |
-| B8 | Tự lưu và chơi tiếp, kể cả khi app bị tắt | 3 |
-| B9 | Chính sách riêng tư và khai báo Data safety | 6 |
-| B10 | Xin đồng ý quảng cáo ở khu vực yêu cầu | 5 |
+| B1 | Cut a picture into interlocking pieces, with rows and columns that fit its ratio | 2 |
+| B2 | Shuffle pieces and drag them | 2 |
+| B3 | Snap two matching pieces together when they are close | 2 |
+| B4 | Move joined pieces as one group | 2 |
+| B5 | Zoom and pan the board | 2 |
+| B6 | Detect completion | 2 |
+| B7 | Built-in pictures with a commercial licence | 3 |
+| B8 | Autosave and continue, even after the app is closed | 3 |
+| B9 | Privacy policy and Data safety form | 6 |
+| B10 | Ad consent where it is required | 5 |
 
-### Phải có
-| Mã | Chức năng | Giai đoạn |
+### Required for 1.0
+| ID | Feature | Phase |
 |---|---|---|
-| P1 | Chọn số mảnh từ 24 đến 300 | 3 |
-| P2 | Thư viện ảnh theo danh mục, có dấu đang chơi và đã xong | 3 |
-| P3 | Xem ảnh mẫu khi đang chơi | 3 |
-| P4 | Đồng hồ, tạm dừng, chế độ không tính giờ | 3 |
-| P5 | Âm thanh và rung, tắt được | 3 |
-| P6 | Màn hình chúc mừng, chơi lại hoặc chọn ảnh khác | 3 |
-| P7 | Tiếng Anh và tiếng Việt, chế độ sáng và tối | 1–3 |
-| P8 | Quảng cáo có thưởng và quảng cáo toàn màn hình sau khi xếp xong | 5 |
-| P9 | Báo lỗi crash | 5 |
-| P10 | Nhiều ngôn ngữ, theo đợt trong [I18N.md](I18N.md) | 6 |
+| P1 | Choose between 24 and 300 pieces | 3 |
+| P2 | Picture library by category, with in-progress and completed marks | 3 |
+| P3 | View the full picture while playing | 3 |
+| P4 | Timer, pause, and a mode without a timer | 3 |
+| P5 | Sound and vibration, both can be turned off | 3 |
+| P6 | Completion screen, play again or choose another picture | 3 |
+| P7 | Light and dark themes | 1-3 |
+| P8 | Rewarded ads, and full-screen ads after a completed puzzle | 5 |
+| P9 | Crash reports | 5 |
+| P10 | Many languages, listed in [I18N.md](I18N.md) | 1-6 |
 
-### Nên có
-| Mã | Chức năng | Giai đoạn |
+### Recommended
+| ID | Feature | Phase |
 |---|---|---|
-| N1 | Ghép ảnh của người chơi, chọn bằng Photo Picker | 4 |
-| N2 | Gợi ý | 4 |
-| N3 | Chỉ hiện mảnh viền | 4 |
-| N4 | Chỉ hướng mảnh nằm ngoài màn hình, gom mảnh về | 4 |
-| N5 | Đổi màu nền bàn chơi | 4 |
-| N6 | Khay chứa mảnh | 4 |
-| N7 | Hướng dẫn ngắn cho lần chơi đầu | 4 |
-| N8 | Đánh dấu yêu thích, lọc theo số mảnh | 4 |
+| N1 | Puzzles from the player's own photos, selected with the Photo Picker | 4 |
+| N2 | Hints | 4 |
+| N3 | Show only edge pieces | 4 |
+| N4 | Point to off-screen pieces and gather them | 4 |
+| N5 | Change the board background | 4 |
+| N6 | Tray for pieces | 4 |
+| N7 | Short introduction for the first game | 4 |
+| N8 | Favourites and filter by piece count | 4 |
 
-### Có thể có
-| Mã | Chức năng |
+### Optional
+| ID | Feature |
 |---|---|
-| C1 | Puzzle mỗi ngày, chuỗi ngày chơi |
-| C2 | Mua một lần để tắt quảng cáo |
-| C3 | Tải thêm bộ ảnh mới |
-| C4 | Xoay mảnh, tăng độ khó |
-| C5 | Thành tích và thống kê cá nhân |
-| C6 | Chia sẻ ảnh đã hoàn thành |
-| C7 | Trên 300 mảnh, tối ưu cho máy tính bảng |
-| C8 | Sao lưu tiến độ, bảng xếp hạng |
-| C9 | Bản iOS |
+| C1 | Daily puzzle and play streaks |
+| C2 | One-time purchase to remove ads |
+| C3 | Downloadable picture packs |
+| C4 | Piece rotation for extra difficulty |
+| C5 | Achievements and personal statistics |
+| C6 | Share a completed picture |
+| C7 | More than 300 pieces, tablet optimisation |
+| C8 | Progress backup, leaderboards |
+| C9 | iOS version |
 
-### Không làm ở bản đầu
-Tài khoản, bình luận, nhắn tin, đăng ảnh công khai. Các chức năng này cần server, chi phí vận hành và kiểm duyệt nội dung.
+### Not in the first version
+Accounts, comments, messaging and public picture uploads. These need a server, running costs and content moderation.
 
-## 4. Các giai đoạn
-Giai đoạn đang làm được ghi ở [ROADMAP.md](ROADMAP.md).
+## 4. Phases
+[ROADMAP.md](ROADMAP.md) shows which phase is in progress.
 
-| # | Giai đoạn | Chức năng | Kết quả cần đạt |
+| # | Phase | Features | Expected result |
 |---|---|---|---|
-| 1 | Nền móng | Git, CI/CD, API 36, module | App mở được, CI đạt |
-| 2 | Lõi game | B1–B6 | Xếp xong một ảnh 24 mảnh |
-| 3 | MVP | B7, B8, P1–P7 | Thoát ra vào lại chơi tiếp được |
-| 4 | Hoàn thiện | N1–N8 | 300 mảnh vẫn kéo mượt trên máy yếu |
-| 5 | Quảng cáo | B10, P8, P9 | Quảng cáo test chạy đúng, không chen ngang lúc xếp |
-| 6 | Closed test | B9, P10, trang Google Play, khóa ký | Ít nhất 12 người test liên tục 14 ngày |
-| 7 | Phát hành | Bật quảng cáo thật | App công khai trên Google Play |
-| 8 | Tăng trưởng | Chọn từ C1–C9 theo phản hồi | Người chơi quay lại đều |
+| 1 | Foundation | Git, CI/CD, API 36, modules, theme, icon, languages | The app opens and CI passes |
+| 2 | Game core | B1-B6 | A 24-piece picture can be completed |
+| 3 | MVP | B7, B8, P1-P7 | A game continues after leaving the app |
+| 4 | Polish | N1-N8 | 300 pieces drag smoothly on a low-end device |
+| 5 | Ads | B10, P8, P9 | Test ads work and never interrupt a game |
+| 6 | Closed test | B9, P10, Google Play listing, signing key | At least 12 testers for 14 days in a row |
+| 7 | Release | Real ads | The app is public on Google Play |
+| 8 | Growth | Chosen from C1-C9 based on feedback | Players come back regularly |
 
-Yêu cầu 12 người test áp dụng cho tài khoản Google Play cá nhân tạo sau 13/11/2023. Nên tìm người test từ giai đoạn 3.
+The 12-tester rule applies to personal Google Play accounts created after 13 November 2023. Start looking for testers in phase 3.
 
-## 5. Quy trình
-**Từ ý tưởng đến người chơi:**
-1. Chọn chức năng theo mã trong mục 3, đúng giai đoạn đang làm.
-2. Chia thành task nhỏ, mỗi task một nhánh và một PR vào `develop`.
-3. Viết code kèm test, CI đạt thì merge.
-4. Chơi thử trên điện thoại thật, ghi lại lỗi và góp ý.
-5. Hết giai đoạn: tạo `release/*`, chủ dự án duyệt PR vào `main`.
+## 5. Process
+**From idea to player:**
+1. Pick a feature by its ID from section 3, within the current phase.
+2. Split it into small tasks, each with one branch and one pull request into `develop`.
+3. Write code with tests, and merge once CI passes.
+4. Play on a real phone and record bugs and feedback.
+5. At the end of a phase, create `release/*`. The owner approves the pull request into `main`.
 
-**Một giai đoạn hoàn thành khi:** đạt kết quả ở mục 4, test đạt, đã chơi thử trên máy thật và tài liệu đã cập nhật.
+**A phase is complete when** it reaches the result in section 4, tests pass, it has been played on a real device, and the documentation is up to date.
 
-| Cần biết | Xem |
+| Topic | See |
 |---|---|
-| Nhánh, PR, phát hành | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) |
-| Cách viết commit, PR | [GIT_CONVENTIONS.md](GIT_CONVENTIONS.md) |
-| Module và cấu trúc thư mục | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Kiểm thử | [TESTING.md](TESTING.md) |
-| Lên Google Play | [RELEASE.md](RELEASE.md) |
+| Branches, pull requests, releases | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) |
+| Writing commits and pull requests | [GIT_CONVENTIONS.md](GIT_CONVENTIONS.md) |
+| Modules and folders | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Testing | [TESTING.md](TESTING.md) |
+| Publishing on Google Play | [RELEASE.md](RELEASE.md) |
 
-## 6. Kiếm tiền
-| Loại | Vị trí | Mức |
+## 6. Monetisation
+| Type | Placement | Level |
 |---|---|---|
-| Quảng cáo có thưởng | Người chơi tự bấm xem để nhận gợi ý | Phải có |
-| Quảng cáo toàn màn hình | Sau khi xếp xong, không hiện mỗi lần | Phải có |
-| Banner | Chỉ ở menu, không đặt trên bàn chơi | Nên có |
-| Mua để tắt quảng cáo | Cài đặt | Có thể có |
+| Rewarded ads | The player chooses to watch one for a hint | Required for 1.0 |
+| Full-screen ads | After completing a puzzle, but not every time | Required for 1.0 |
+| Banners | Menus only, never on the board | Recommended |
+| Purchase to remove ads | Settings | Optional |
 
-## 7. Rủi ro chính
-| Rủi ro | Cách giảm |
+## 7. Main risks
+| Risk | Mitigation |
 |---|---|
-| Nhiều mảnh làm máy yếu bị giật, hết bộ nhớ | Đo trên máy thật từ giai đoạn 2, thu nhỏ ảnh trước khi cắt |
-| Mảnh quá nhỏ trên điện thoại | Giới hạn 300 mảnh, hỗ trợ zoom |
-| Vi phạm bản quyền ảnh | Ghi nguồn và giấy phép của từng ảnh |
-| Không đủ 12 người test | Rủ 15–20 người từ sớm |
-| Quảng cáo làm người chơi bỏ game | Không chen ngang, theo dõi tỷ lệ quay lại |
+| Many pieces make low-end devices slow or run out of memory | Measure on real devices from phase 2, scale pictures down before cutting |
+| Pieces are too small on a phone | Limit to 300 pieces and support zooming |
+| Picture copyright violations | Record the source and licence of every picture |
+| Fewer than 12 testers | Invite 15-20 people early |
+| Ads drive players away | Never interrupt a game, and track how many players return |

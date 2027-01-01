@@ -3,7 +3,7 @@ package ozu.puzzle.core.engine
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
-/** Kích thước lưới cắt ảnh. */
+/** Size of the grid that a picture is cut into. */
 data class PuzzleGrid(val rows: Int, val columns: Int) {
     init {
         require(rows >= MIN_SIDE && columns >= MIN_SIDE) {
@@ -17,8 +17,8 @@ data class PuzzleGrid(val rows: Int, val columns: Int) {
         const val MIN_SIDE = 2
 
         /**
-         * Chọn lưới gần [targetPieces] mảnh nhất mà mảnh vẫn gần vuông theo tỷ lệ ảnh.
-         * Số mảnh thực tế có thể lệch một chút, hãy hiển thị [pieceCount] cho người chơi.
+         * Picks the grid closest to [targetPieces] that keeps pieces nearly square for the image ratio.
+         * The real number may differ slightly, so show [pieceCount] to the player.
          */
         fun forImage(imageWidth: Int, imageHeight: Int, targetPieces: Int): PuzzleGrid {
             require(imageWidth > 0 && imageHeight > 0) { "Image size must be positive" }

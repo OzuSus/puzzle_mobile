@@ -1,49 +1,49 @@
-# Ảnh và âm thanh
+# Images and sounds
 
-Quy định bản quyền chung ở [CONTENT_POLICY.md](CONTENT_POLICY.md). File này nói cách chọn, chuẩn bị và ghi nguồn.
+General rights rules are in [CONTENT_POLICY.md](CONTENT_POLICY.md). This document covers choosing, preparing and crediting files.
 
-## Ảnh ghép
-**Nên chọn:** nhiều chi tiết và màu sắc khác nhau trên toàn ảnh, rõ nét.
+## Puzzle pictures
+**Choose** sharp pictures with plenty of detail and different colours across the whole image.
 
-**Tránh:** mảng trời, nước hoặc tường một màu quá lớn, ảnh mờ, ảnh có chữ, logo, thương hiệu, người nổi tiếng hoặc người nhận ra được khi chưa có giấy đồng ý.
+**Avoid** large areas of plain sky, water or wall, blurred pictures, and pictures with text, logos, brands, celebrities, or recognisable people who have not given written consent.
 
-| Yêu cầu | Giá trị |
+| Requirement | Value |
 |---|---|
-| Kích thước | Cạnh dài 2048px, cạnh ngắn từ 1200px |
-| Tỷ lệ | 4:3, 3:4, 1:1, 3:2, 2:3 |
-| Định dạng | WebP, chất lượng khoảng 80 |
-| Dung lượng | Dưới 600 KB mỗi ảnh |
-| Ảnh thu nhỏ | WebP, cạnh dài 480px |
-| Thông tin ẩn | Xóa EXIF, nhất là vị trí chụp |
+| Size | Long side 2048px, short side at least 1200px |
+| Ratio | 4:3, 3:4, 1:1, 3:2, 2:3 |
+| Format | WebP, quality about 80 |
+| File size | Below 600 KB per picture |
+| Thumbnail | WebP, long side 480px |
+| Hidden data | Remove EXIF, especially the location |
 
-Bản đầu dự kiến 30–40 ảnh. Ở mức tối đa, 40 ảnh chiếm khoảng 24 MB, gần hết giới hạn 30 MB trong [PERFORMANCE.md](PERFORMANCE.md), nên cần nén nhỏ hơn mức tối đa.
+The first version is planned with 30-40 pictures. At the maximum size, 40 pictures take about 24 MB, close to the 30 MB limit in [PERFORMANCE.md](PERFORMANCE.md), so most files need to be smaller than the maximum.
 
-**Danh mục dự kiến:** thiên nhiên, động vật, thành phố, món ăn, nghệ thuật, ngày lễ.
+**Planned categories:** nature, animals, cities, food, art, holidays.
 
-**Tên file:** chữ thường, không dấu, theo danh mục: `nature_mountain_lake_01.webp`.
+**File names:** lower case without accents, by category: `nature_mountain_lake_01.webp`.
 
-## Âm thanh
-- Định dạng OGG, dưới 1 giây và dưới 50 KB cho mỗi hiệu ứng.
-- Cần có: nhấc mảnh, mảnh dính vào nhau, hoàn thành.
-- Không phát khi máy ở chế độ im lặng, không làm dừng nhạc của app khác.
+## Sounds
+- OGG format, below 1 second and below 50 KB per effect.
+- Needed: picking up a piece, pieces joining, completion.
+- Stay silent when the phone is in silent mode, and do not stop music from other apps.
 
-## Nguồn
-| Nguồn | Điều kiện |
+## Sources
+| Source | Condition |
 |---|---|
-| Ảnh tự chụp, tự vẽ | Ưu tiên. Ghi tên tác giả |
-| Kho ảnh miễn phí | Đọc giấy phép của **từng ảnh**, lưu lại đường dẫn và ngày tải. Một số kho cấm gom ảnh thành dịch vụ tương tự |
-| Kho ảnh trả phí | Kiểm tra giấy phép cho phép dùng trong app, lưu hóa đơn |
-| Ảnh tạo bằng AI | Kiểm tra điều khoản công cụ cho phép dùng thương mại. Ghi rõ công cụ |
-| Ảnh của Jigidi, Google, Pinterest, mạng xã hội | **Không dùng** |
+| Own photos and drawings | Preferred. Record the author |
+| Free stock libraries | Read the licence of **each picture** and keep the link and download date. Some libraries do not allow collecting pictures into a similar service |
+| Paid stock libraries | Check that the licence allows use in an app, and keep the invoice |
+| AI-generated pictures | Check that the tool's terms allow commercial use, and record the tool |
+| Jigidi, Google Images, Pinterest, social networks | **Do not use** |
 
-## Thêm ảnh hoặc âm thanh
-1. Kiểm tra giấy phép.
-2. Chuẩn bị file theo bảng trên.
-3. Thêm một dòng vào bảng dưới, **trong cùng PR** với file.
+## Adding an image or sound
+1. Check the licence.
+2. Prepare the file according to the table above.
+3. Add a row to the table below **in the same pull request** as the file.
 
-Không có dòng ghi nguồn thì không merge.
+Files without a credit row are not merged.
 
-## Danh sách đã dùng
-| File | Tác giả | Nguồn | Giấy phép | Ngày lấy |
+## Credits
+| File | Author | Source | Licence | Date |
 |---|---|---|---|---|
-| – | – | – | – | Chưa có ảnh hoặc âm thanh |
+| - | - | - | - | No images or sounds yet |

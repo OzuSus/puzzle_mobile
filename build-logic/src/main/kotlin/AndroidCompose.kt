@@ -16,7 +16,7 @@ internal fun VersionCatalog.int(alias: String): Int = findVersion(alias).get().r
 
 internal fun VersionCatalog.lib(alias: String) = findLibrary(alias).get()
 
-/** Phần cấu hình giống nhau giữa app và các module thư viện dùng Compose. */
+/** Configuration shared by the app and the library modules that use Compose. */
 internal fun Project.configureAndroidCompose(android: CommonExtension<*, *, *, *, *, *>) {
     android.apply {
         compileSdk = libs.int("compileSdk")

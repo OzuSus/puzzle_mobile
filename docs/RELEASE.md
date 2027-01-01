@@ -1,22 +1,22 @@
-# Phát hành
+# Release
 
-## Phiên bản
+## Versions
 - `versionName`: `MAJOR.MINOR.PATCH`
-- `versionCode`: tăng ít nhất 1 mỗi lần tải lên Google Play, không dùng lại.
+- `versionCode`: increase by at least 1 for every upload to Google Play, and never reuse a value.
 
-## Các bước
-1. Tạo `release/x.y.z` từ `develop`, tăng `versionName` và `versionCode`.
-2. Làm hết danh sách kiểm tra trong [TESTING.md](TESTING.md).
-3. Mở PR vào `main`, chủ dự án duyệt rồi merge bằng merge commit.
-4. Gắn tag `vx.y.z` trên `main`. CI tạo file AAB.
-5. Tải AAB lên Google Play, phát hành dần theo phần trăm.
-6. Đưa `main` về `develop` theo [GIT_WORKFLOW.md](GIT_WORKFLOW.md).
+## Steps
+1. Create `release/x.y.z` from `develop` and increase `versionName` and `versionCode`.
+2. Complete the checklist in [TESTING.md](TESTING.md).
+3. Open a pull request into `main`. After the owner approves, merge it with a merge commit.
+4. Tag `vx.y.z` on `main`. CI builds the AAB.
+5. Upload the AAB to Google Play and roll it out in stages.
+6. Sync `main` back into `develop` as described in [GIT_WORKFLOW.md](GIT_WORKFLOW.md).
 
-## Khóa ký
-- Không đưa lên git. Giữ ít nhất hai bản sao ở nơi an toàn.
-- Bật Play App Signing để có thể đặt lại upload key nếu mất.
+## Signing key
+- Never commit it. Keep at least two copies in safe places.
+- Enable Play App Signing, so that a lost upload key can be reset.
 
-## Yêu cầu Google Play
-- App mới phải target API 36 (từ 31/08/2026). Kiểm tra lại mỗi năm.
-- Tài khoản cá nhân tạo sau 13/11/2023: closed test với ít nhất 12 người, liên tục 14 ngày.
-- `applicationId` là `ozu.puzzle`, **không đổi được sau khi phát hành**. Chốt trước giai đoạn 6.
+## Google Play requirements
+- New apps must target API 36 (since 31 August 2026). Check again every year.
+- Personal accounts created after 13 November 2023 need a closed test with at least 12 testers for 14 days in a row.
+- The `applicationId` is `ozu.puzzle` and **cannot change after release**. Confirm it before phase 6.
