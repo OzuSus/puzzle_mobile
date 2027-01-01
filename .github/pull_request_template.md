@@ -1,12 +1,28 @@
-## Thay đổi
-<!-- Làm gì và vì sao -->
+<!-- Write in English. See docs/GIT_CONVENTIONS.md -->
 
-## Cách kiểm tra
-<!-- Lệnh đã chạy, máy đã thử, ảnh chụp nếu đổi giao diện -->
+## Summary
+<!-- What does this PR do? 1-3 sentences. -->
 
-## Danh sách
-- [ ] Nhánh đích đúng (`develop`, trừ release và hotfix)
-- [ ] Đã thêm hoặc cập nhật test, hoặc ghi lý do không cần
-- [ ] `./gradlew check assembleDebug` chạy đạt
-- [ ] Đã cập nhật tài liệu nếu quy định thay đổi
-- [ ] Không có khóa, mật khẩu, token
+## Why
+<!-- The problem or need behind this change. -->
+
+## Changes
+<!-- Key changes, grouped by module or file. -->
+-
+
+## Testing
+<!-- Commands run with their results, devices tried. Only list what was actually run. -->
+-
+
+## Screenshots
+<!-- Before and after for UI changes, otherwise N/A. -->
+
+## Risks and limitations
+<!-- Risks, work left out, anything not verified. Otherwise N/A. -->
+
+## Checklist
+- [ ] Targets the right branch (`develop`, except for releases and hotfixes)
+- [ ] Tests added or updated, or the reason they are not needed is stated
+- [ ] `./gradlew check assembleDebug` passes
+- [ ] Docs updated if conventions changed
+- [ ] No keys, passwords or tokens
