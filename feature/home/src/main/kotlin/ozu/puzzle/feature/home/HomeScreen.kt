@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import ozu.puzzle.core.designsystem.PuzzleSpacing
 import ozu.puzzle.core.designsystem.PuzzleTheme
 
 @Composable
@@ -24,9 +24,9 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         color = MaterialTheme.colorScheme.background
     ) {
         Column(
-            modifier = Modifier.safeDrawingPadding().padding(24.dp),
+            modifier = Modifier.safeDrawingPadding().padding(PuzzleSpacing.lg),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
+            verticalArrangement = Arrangement.spacedBy(PuzzleSpacing.sm, Alignment.CenterVertically)
         ) {
             Text(
                 text = stringResource(R.string.home_title),
