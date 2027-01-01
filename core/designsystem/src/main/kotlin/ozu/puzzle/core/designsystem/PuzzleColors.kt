@@ -4,7 +4,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-// Bảng màu và cách dùng: docs/THEME.md. Khai báo đủ mọi vai trò để không lẫn màu tím mặc định của Material 3.
+// Palette and usage: docs/THEME.md. Every role is set, so the default Material 3 purple never shows up.
 
 internal val LightColors =
     lightColorScheme(

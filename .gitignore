@@ -6,13 +6,13 @@ captures/
 .externalNativeBuild/
 .cxx/
 
-# IDE, máy cá nhân
+# IDE and local machine
 .idea/
 *.iml
 .DS_Store
 local.properties
 
-# Bí mật: KHÔNG BAO GIỜ commit
+# Secrets: NEVER commit
 *.jks
 *.keystore
 keystore.properties

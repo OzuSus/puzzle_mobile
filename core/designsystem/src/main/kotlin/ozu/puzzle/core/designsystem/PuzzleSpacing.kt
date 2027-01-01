@@ -2,7 +2,7 @@ package ozu.puzzle.core.designsystem
 
 import androidx.compose.ui.unit.dp
 
-/** Khoảng cách dùng chung, bội số của 4dp. */
+/** Shared spacing scale, in multiples of 4dp. */
 object PuzzleSpacing {
     val xxs = 4.dp
     val xs = 8.dp

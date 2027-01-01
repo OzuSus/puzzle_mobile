@@ -1,18 +1,18 @@
-# Lộ trình
+# Roadmap
 
-Mục tiêu và chức năng của từng giai đoạn xem ở [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
+Goals and features for each phase are in [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
 
-| # | Giai đoạn | Xong khi |
+| # | Phase | Done when |
 |---|---|---|
-| 1 | Nền móng: git, CI/CD, API 36, module | App mở được, CI xanh |
-| 2 | Lõi game: cắt mảnh, kéo thả, hút, gộp nhóm, zoom | Xếp xong một ảnh 24 mảnh |
-| 3 | MVP: thư viện ảnh, 24–300 mảnh, tự lưu, ảnh mẫu, đồng hồ, âm thanh | Thoát ra vào lại chơi tiếp được |
-| 4 | Hoàn thiện: ảnh của người chơi, gợi ý, lọc viền, máy yếu | 300 mảnh vẫn kéo mượt |
-| 5 | Quảng cáo: AdMob bằng ID test, xin đồng ý | Quảng cáo không chen ngang lúc xếp |
-| 6 | Closed test trên Google Play | Đủ điều kiện xin phát hành |
-| 7 | Phát hành, bật quảng cáo thật | App công khai trên Play |
-| 8 | Tăng trưởng: ảnh mới, tối ưu từ khóa | Người chơi quay lại đều |
+| 1 | Foundation: git, CI/CD, API 36, modules, theme, icon, languages | The app opens and CI passes |
+| 2 | Game core: cutting, dragging, snapping, grouping, zooming | A 24-piece picture can be completed |
+| 3 | MVP: picture library, 24-300 pieces, autosave, preview, timer, sound | A game continues after leaving the app |
+| 4 | Polish: player photos, hints, edge filter, low-end devices | 300 pieces still drag smoothly |
+| 5 | Ads: AdMob with test IDs, consent | Ads never interrupt a game in progress |
+| 6 | Closed test on Google Play | Eligible to apply for production |
+| 7 | Release with real ads | The app is public on Google Play |
+| 8 | Growth: new pictures, store listing improvements | Players come back regularly |
 
-Đã xong: **giai đoạn 1**. Tiếp theo: **giai đoạn 2**.
+In progress: **phase 1**. Next: **phase 2**.
 
-Chưa làm ở bản đầu: tài khoản, bình luận, bảng xếp hạng, chia sẻ ảnh công khai (cần server và kiểm duyệt).
+Not in the first version: accounts, comments, leaderboards and public picture sharing. They need a server and moderation.
