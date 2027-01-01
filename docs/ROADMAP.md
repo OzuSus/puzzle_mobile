@@ -1,5 +1,7 @@
 # Lộ trình
 
+Mục tiêu và chức năng của từng giai đoạn xem ở [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
+
 | # | Giai đoạn | Xong khi |
 |---|---|---|
 | 1 | Nền móng: git, CI/CD, API 36, module | App mở được, CI xanh |
@@ -11,6 +13,6 @@
 | 7 | Phát hành, bật quảng cáo thật | App công khai trên Play |
 | 8 | Tăng trưởng: ảnh mới, tối ưu từ khóa | Người chơi quay lại đều |
 
-Đang làm: **giai đoạn 1**.
+Đã xong: **giai đoạn 1**. Tiếp theo: **giai đoạn 2**.
 
 Chưa làm ở bản đầu: tài khoản, bình luận, bảng xếp hạng, chia sẻ ảnh công khai (cần server và kiểm duyệt).
