@@ -7,6 +7,7 @@
 - Repo này chỉ dùng tài khoản GitHub **OzuSus**. Cấu hình git chỉ đặt ở mức `--local`, không sửa `--global`.
 - Nhánh, commit, PR viết bằng **tiếng Anh**, mô tả PR chi tiết, **không** thêm `Co-Authored-By` hay `Generated with` của AI. Theo [docs/GIT_CONVENTIONS.md](docs/GIT_CONVENTIONS.md).
 - Làm giao diện theo [docs/UI.md](docs/UI.md), [docs/THEME.md](docs/THEME.md), [docs/ICONS.md](docs/ICONS.md). Không viết cứng màu, cỡ chữ. Chữ mới phải có đủ ngôn ngữ theo [docs/I18N.md](docs/I18N.md).
+- Luật chơi theo [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md), hiệu năng theo [docs/PERFORMANCE.md](docs/PERFORMANCE.md). Thêm ảnh, âm thanh phải ghi nguồn trong [docs/ASSETS.md](docs/ASSETS.md).
 - Logic mới phải có test. Chạy `./gradlew check assembleDebug` trước khi mở PR.
 - Module `feature` không được phụ thuộc lẫn nhau. `core:engine` không được import Android.
 - Không commit khóa ký, mật khẩu, token.
