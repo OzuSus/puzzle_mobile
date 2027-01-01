@@ -18,6 +18,9 @@ Yêu cầu: Android Studio hỗ trợ AGP 8.13 (Narwhal 3 Feature Drop trở lê
 | [docs/GIT_CONVENTIONS.md](docs/GIT_CONVENTIONS.md) | Cách viết commit, nhánh, PR |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Các giai đoạn và trạng thái |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Module, quy tắc phụ thuộc |
+| [docs/UI.md](docs/UI.md) | Màn hình, thao tác, khả năng tiếp cận |
+| [docs/THEME.md](docs/THEME.md) | Màu, chữ, khoảng cách |
+| [docs/ICONS.md](docs/ICONS.md) | Icon trong app, icon của app |
 | [docs/CODE_STYLE.md](docs/CODE_STYLE.md) | Quy tắc viết code |
 | [docs/TESTING.md](docs/TESTING.md) | Cần test gì, test thế nào |
 | [docs/CI_CD.md](docs/CI_CD.md) | Kiểm tra tự động, bảo vệ nhánh |

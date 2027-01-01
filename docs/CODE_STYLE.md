@@ -6,7 +6,7 @@
 - Ưu tiên `val`, `data class` bất biến. Tránh `!!`.
 - Mặc định `internal` hoặc `private`, chỉ `public` thứ module khác cần.
 - Chữ hiển thị đặt trong `strings.xml`, không viết cứng trong code.
-- Màu, cỡ chữ, khoảng cách lấy từ `core:designsystem`.
+- Màu, cỡ chữ, khoảng cách lấy từ `core:designsystem`, xem [THEME.md](THEME.md).
 - Composable hiển thị nhận `modifier: Modifier = Modifier` và không tự tạo ViewModel.
 - Không đọc file hoặc giải mã ảnh trên main thread.
 - Phiên bản thư viện chỉ khai báo trong `gradle/libs.versions.toml`.
