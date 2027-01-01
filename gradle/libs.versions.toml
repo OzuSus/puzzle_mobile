@@ -1,5 +1,6 @@
 [versions]
-agp = "8.3.0"
+agp = "8.13.2"
+kotlin = "2.2.21"
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
@@ -16,3 +17,4 @@ material = { group = "com.google.android.material", name = "material", version.r
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 
+kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
