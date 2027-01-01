@@ -71,6 +71,7 @@ Recorded on 1 January 2027 from the Jigidi player and help pages.
 | B8 | Autosave and continue, even after the app is closed | 3 |
 | B9 | Privacy policy and Data safety form | 6 |
 | B10 | Ad consent where it is required | 5 |
+| B11 | Store listing and website that follow [SEO.md](SEO.md) | 6 |
 
 ### Required for 1.0
 | ID | Feature | Phase |
@@ -124,7 +125,7 @@ Accounts, comments, messaging and public picture uploads. These need a server, r
 | 3 | MVP | B7, B8, P1-P7 | A game continues after leaving the app |
 | 4 | Polish | N1-N8 | 300 pieces drag smoothly on a low-end device |
 | 5 | Ads | B10, P8, P9 | Test ads work and never interrupt a game |
-| 6 | Closed test | B9, P10, Google Play listing, signing key | At least 12 testers for 14 days in a row |
+| 6 | Closed test | B9, B11, P10, signing key | At least 12 testers for 14 days in a row |
 | 7 | Release | Real ads | The app is public on Google Play |
 | 8 | Growth | Chosen from C1-C9 based on feedback | Players come back regularly |
 

@@ -19,4 +19,5 @@
 ## Google Play requirements
 - New apps must target API 36 (since 31 August 2026). Check again every year.
 - Personal accounts created after 13 November 2023 need a closed test with at least 12 testers for 14 days in a row.
+- The store listing and website must pass the checklists in [SEO.md](SEO.md).
 - The `applicationId` is `ozu.puzzle` and **cannot change after release**. Confirm it before phase 6.
