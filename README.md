@@ -32,4 +32,5 @@ See [docs/SETUP.md](docs/SETUP.md) for the full setup.
 | [docs/CI_CD.md](docs/CI_CD.md) | Automated checks, branch protection |
 | [docs/RELEASE.md](docs/RELEASE.md) | Versions, signing, Google Play |
 | [docs/ASSETS.md](docs/ASSETS.md) | Choosing and crediting images and sounds |
+| [docs/SEO.md](docs/SEO.md) | Store listing, website and search rules |
 | [docs/CONTENT_POLICY.md](docs/CONTENT_POLICY.md) | Image rights, ads, privacy |

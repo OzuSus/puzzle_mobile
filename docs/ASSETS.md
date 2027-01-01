@@ -22,6 +22,8 @@ The first version is planned with 30-40 pictures. At the maximum size, 40 pictur
 
 **File names:** lower case without accents, by category: `nature_mountain_lake_01.webp`.
 
+**Display names** describe the picture in natural words, following [SEO.md](SEO.md).
+
 ## Sounds
 - OGG format, below 1 second and below 50 KB per effect.
 - Needed: picking up a piece, pieces joining, completion.

@@ -71,6 +71,7 @@ Remove decorative motion when the user turns off animations in the system settin
 - Touch areas are at least **48x48dp**.
 - Contrast is at least **4.5:1** for text and **3:1** for icons and important borders.
 - Never use colour alone to show a state. Add an icon or text.
+- Puzzle pictures need a descriptive name that also serves as their `contentDescription`. See [SEO.md](SEO.md).
 - Icons that can be pressed need a `contentDescription`. Decorative icons use `null`.
 - The layout still works with the system font size at 200%.
 
