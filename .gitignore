@@ -1,0 +1,21 @@
+# Build
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE, máy cá nhân
+.idea/
+*.iml
+.DS_Store
+local.properties
+
+# Bí mật: KHÔNG BAO GIỜ commit
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+*service-account*.json
