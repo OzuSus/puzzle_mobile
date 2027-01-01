@@ -26,9 +26,5 @@ Mỗi PR chỉ làm một việc. Nếu vượt khoảng 400 dòng code, hãy c�
 - Vào `develop`: **squash**, mỗi task thành một commit, rồi xóa nhánh.
 - `release/*`, `hotfix/*`: **merge commit**, để `main` và `develop` giữ chung lịch sử.
 
-## Commit và tên PR
-Theo Conventional Commits: `<loại>: <mô tả ngắn>`
-
-Loại: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `chore`.
-
-Ví dụ: `feat: tự hút mảnh ghép vào đúng vị trí`
+## Commit và pull request
+Viết bằng tiếng Anh, mô tả PR chi tiết, không ghi AI là tác giả. Chi tiết: [docs/GIT_CONVENTIONS.md](docs/GIT_CONVENTIONS.md).

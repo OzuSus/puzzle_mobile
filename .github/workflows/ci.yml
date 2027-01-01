@@ -18,14 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: PR vào main phải từ release/* hoặc hotfix/*
+      - name: Require release/* or hotfix/* for PRs into main
         if: github.event_name == 'pull_request' && github.base_ref == 'main'
         env:
           HEAD_REF: ${{ github.head_ref }}
         run: |
           case "$HEAD_REF" in
-            release/*|hotfix/*) echo "Hợp lệ: $HEAD_REF" ;;
-            *) echo "::error::Nhánh $HEAD_REF phải merge vào develop"; exit 1 ;;
+            release/*|hotfix/*) echo "Allowed: $HEAD_REF" ;;
+            *) echo "::error::Branch $HEAD_REF must target develop"; exit 1 ;;
           esac
 
   build:
@@ -38,7 +38,7 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: gradle
-      - name: ktlint, lint, unit test, APK debug
+      - name: Run ktlint, lint and unit tests, build debug APK
         run: ./gradlew check assembleDebug assembleDebugAndroidTest --continue
       - uses: actions/upload-artifact@v7
         if: always()
