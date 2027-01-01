@@ -1,6 +1,6 @@
 # Hướng dẫn cho AI
 
-Đọc trước khi sửa code: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/CODE_STYLE.md](docs/CODE_STYLE.md), [docs/TESTING.md](docs/TESTING.md).
+Đọc trước khi sửa code: [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md), [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/CODE_STYLE.md](docs/CODE_STYLE.md), [docs/TESTING.md](docs/TESTING.md).
 
 - Không commit hoặc push thẳng vào `main`, `develop`. Mỗi task một nhánh, một PR vào `develop`.
 - PR vào `main` chỉ được merge khi chủ dự án đồng ý rõ ràng. Không tự đổi cấu hình repo.
