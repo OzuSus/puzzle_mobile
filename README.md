@@ -1,0 +1,22 @@
+# Puzzle
+
+Game xếp hình (jigsaw) cho Android, viết bằng Kotlin và Jetpack Compose.
+
+## Chạy dự án
+Yêu cầu: Android Studio hỗ trợ AGP 8.13 (Narwhal 3 Feature Drop trở lên), JDK 17, Android SDK 36.
+
+```
+./gradlew assembleDebug
+```
+
+## Tài liệu
+| File | Nội dung |
+|---|---|
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Nhánh, commit, pull request |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Các giai đoạn và trạng thái |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Module, quy tắc phụ thuộc |
+| [docs/CODE_STYLE.md](docs/CODE_STYLE.md) | Quy tắc viết code |
+| [docs/TESTING.md](docs/TESTING.md) | Cần test gì, test thế nào |
+| [docs/CI_CD.md](docs/CI_CD.md) | Kiểm tra tự động, bảo vệ nhánh |
+| [docs/RELEASE.md](docs/RELEASE.md) | Phiên bản, ký app, lên Google Play |
+| [docs/CONTENT_POLICY.md](docs/CONTENT_POLICY.md) | Bản quyền ảnh, quảng cáo, riêng tư |
