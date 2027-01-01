@@ -3,7 +3,14 @@
 Code nằm ở `core/designsystem`. Mọi màn hình bọc trong `PuzzleTheme` và lấy giá trị qua `MaterialTheme`. **Không viết mã màu hoặc cỡ chữ trực tiếp trong `feature`.**
 
 ## Trạng thái
-`PuzzleTheme` hiện chỉ đặt 4 màu: `primary`, `onPrimary`, `background`, `onBackground`. Các màu còn lại đang là mặc định của Material 3 (tông tím), chưa khớp bảng dưới. Chữ, khoảng cách và bo góc cũng chưa khai báo. Cần bổ sung trước khi làm màn hình mới.
+Màu, chữ, khoảng cách và bo góc đã có trong code. Nền bàn chơi người chơi tự chọn sẽ thêm cùng chức năng N5 (giai đoạn 4).
+
+| File | Nội dung |
+|---|---|
+| `PuzzleColors.kt` | Màu sáng và tối |
+| `PuzzleTypography.kt` | Chữ, `withTabularNumbers()` cho đồng hồ |
+| `PuzzleShapes.kt` | Bo góc |
+| `PuzzleSpacing.kt` | Khoảng cách |
 
 ## Cảm giác
 Nền giấy ấm, màu xanh dương làm điểm nhấn, cam đất cho phần thưởng. Nền trung tính để không lấn át ảnh ghép.
@@ -33,7 +40,9 @@ Nền giấy ấm, màu xanh dương làm điểm nhấn, cam đất cho phần 
 | `error` | `#BA1A1A` | `#FFB4AB` | Lỗi, xóa |
 | `onError` | `#FFFFFF` | `#690005` | Chữ trên `error` |
 
-Các cặp chữ và nền trong bảng đều đạt tương phản từ 4,5:1. Khi đổi màu, phải tính lại.
+Code còn khai báo thêm các màu phụ của Material 3 (`surfaceContainer*`, `inverse*`, `errorContainer`...) cùng tông với bảng trên.
+
+`PuzzleColorsTest` tự kiểm tra chữ đạt tương phản từ 4,5:1 và không màu nào còn là mặc định của Material 3.
 
 Không dùng màu động theo hình nền (Material You), để app có nhận diện thống nhất.
 
@@ -63,7 +72,13 @@ Dùng font hệ thống, hỗ trợ đủ dấu tiếng Việt và không tăng 
 Đồng hồ dùng chữ số đều nhau (`tnum`) để không bị nhảy.
 
 ## Khoảng cách
-Bội số của 4dp: **4, 8, 12, 16, 24, 32, 48**. Lề màn hình 16dp, khoảng cách giữa các phần 24dp.
+Bội số của 4dp, lấy từ `PuzzleSpacing`:
+
+| `xxs` | `xs` | `sm` | `md` | `lg` | `xl` | `xxl` |
+|---|---|---|---|---|---|---|
+| 4 | 8 | 12 | 16 | 24 | 32 | 48 |
+
+Lề màn hình 16dp, khoảng cách giữa các phần 24dp.
 
 ## Bo góc và độ nổi
 | Thành phần | Bo góc | Độ nổi |
@@ -75,5 +90,5 @@ Bội số của 4dp: **4, 8, 12, 16, 24, 32, 48**. Lề màn hình 16dp, khoả
 
 ## Thêm hoặc đổi giá trị
 1. Sửa bảng này và `core/designsystem` trong cùng một PR.
-2. Kiểm tra tương phản ở cả hai chế độ.
+2. Chạy `./gradlew :core:designsystem:test` để kiểm tra tương phản.
 3. Kèm ảnh chụp trước và sau.
