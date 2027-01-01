@@ -1,30 +1,17 @@
-# Quy trình làm việc
+# Đóng góp vào dự án
 
-## Nhánh
-| Nhánh | Mục đích | Tạo từ | Merge vào |
-|---|---|---|---|
-| `main` | Bản đã phát hành | – | – |
-| `develop` | Tích hợp hằng ngày | `main` | `main`, qua nhánh `release/*` |
-| `feature/<tên>` | Tính năng | `develop` | `develop` |
-| `fix/<tên>` | Sửa lỗi | `develop` | `develop` |
-| `docs/<tên>`, `chore/<tên>`, `ci/<tên>` | Tài liệu, công cụ, CI | `develop` | `develop` |
-| `release/<x.y.z>` | Chốt bản phát hành | `develop` | `main`, rồi `develop` |
-| `hotfix/<x.y.z>` | Sửa gấp bản đã phát hành | `main` | `main`, rồi `develop` |
-
-**Không push thẳng vào `main` hoặc `develop`.**
-
-## Các bước cho một task
-1. Cập nhật `develop`, tạo nhánh mới từ đó.
+1. Tạo nhánh từ `develop`, mỗi nhánh một task.
 2. Viết code kèm test.
 3. Chạy `./gradlew check assembleDebug`.
-4. Push nhánh và mở PR vào `develop`, điền đủ mẫu PR.
-5. CI xanh và đã xem lại thay đổi thì mới merge.
+4. Mở PR vào `develop`, điền đủ mẫu PR bằng tiếng Anh.
+5. CI đạt và đã xem lại thay đổi thì mới merge.
 
 Mỗi PR chỉ làm một việc. Nếu vượt khoảng 400 dòng code, hãy cân nhắc tách nhỏ.
 
-## Cách merge
-- Vào `develop`: **squash**, mỗi task thành một commit, rồi xóa nhánh.
-- `release/*`, `hotfix/*`: **merge commit**, để `main` và `develop` giữ chung lịch sử.
+**Không push thẳng vào `main` hoặc `develop`.**
 
-## Commit và pull request
-Viết bằng tiếng Anh, mô tả PR chi tiết, không ghi AI là tác giả. Chi tiết: [docs/GIT_CONVENTIONS.md](docs/GIT_CONVENTIONS.md).
+## Đọc thêm
+- [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md): nhánh, merge, phát hành, sửa gấp
+- [docs/GIT_CONVENTIONS.md](docs/GIT_CONVENTIONS.md): cách viết tên nhánh, commit, PR
+- [docs/CODE_STYLE.md](docs/CODE_STYLE.md): quy tắc code
+- [docs/TESTING.md](docs/TESTING.md): kiểm thử

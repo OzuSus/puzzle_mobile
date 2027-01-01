@@ -12,7 +12,8 @@ Yêu cầu: Android Studio hỗ trợ AGP 8.13 (Narwhal 3 Feature Drop trở lê
 ## Tài liệu
 | File | Nội dung |
 |---|---|
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Nhánh, commit, pull request |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Tóm tắt các bước đóng góp |
+| [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) | Nhánh, PR, phát hành, sửa gấp |
 | [docs/GIT_CONVENTIONS.md](docs/GIT_CONVENTIONS.md) | Cách viết commit, nhánh, PR |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Các giai đoạn và trạng thái |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Module, quy tắc phụ thuộc |
