@@ -75,14 +75,12 @@ Khi người dùng tắt hiệu ứng trong hệ thống, bỏ các chuyển đ�
 - Không vỡ giao diện khi cỡ chữ hệ thống là 200%.
 
 ## Chữ và ngôn ngữ
-- Chữ đặt trong `strings.xml` của từng module: `values/` là tiếng Anh (mặc định), `values-vi/` là tiếng Việt. Thêm chữ mới phải có cả hai.
-- Đặt tên theo `<module>_<ý nghĩa>`: `game_hint_button`.
-- Số lượng dùng `plurals`. Không nối chuỗi trong code, dùng tham số `%1$d`.
 - Câu ngắn, thân thiện. Nút bắt đầu bằng động từ: "Chơi tiếp", không phải "OK".
+- App hỗ trợ nhiều ngôn ngữ. Cách đặt tên, dịch và chừa chỗ cho chữ xem ở [I18N.md](I18N.md).
 
 ## Kiểm tra trước khi mở PR có giao diện
 - [ ] Chế độ sáng và tối
-- [ ] Tiếng Anh và tiếng Việt
+- [ ] Tiếng Anh, tiếng Việt và ngôn ngữ có chữ dài nhất
 - [ ] Cỡ chữ 200%
 - [ ] Màn hình 360dp và màn hình ngang
 - [ ] Có `@Preview` cho trạng thái chính
