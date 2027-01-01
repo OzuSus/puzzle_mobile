@@ -21,6 +21,7 @@ Yêu cầu: Android Studio hỗ trợ AGP 8.13 (Narwhal 3 Feature Drop trở lê
 | [docs/UI.md](docs/UI.md) | Màn hình, thao tác, khả năng tiếp cận |
 | [docs/THEME.md](docs/THEME.md) | Màu, chữ, khoảng cách |
 | [docs/ICONS.md](docs/ICONS.md) | Icon trong app, icon của app |
+| [docs/I18N.md](docs/I18N.md) | Ngôn ngữ hỗ trợ, cách dịch |
 | [docs/CODE_STYLE.md](docs/CODE_STYLE.md) | Quy tắc viết code |
 | [docs/TESTING.md](docs/TESTING.md) | Cần test gì, test thế nào |
 | [docs/CI_CD.md](docs/CI_CD.md) | Kiểm tra tự động, bảo vệ nhánh |

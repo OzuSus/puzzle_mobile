@@ -84,6 +84,7 @@ Ghi nhận ngày 01/01/2027 từ trang chơi và trang hướng dẫn của Jigi
 | P7 | Tiếng Anh và tiếng Việt, chế độ sáng và tối | 1–3 |
 | P8 | Quảng cáo có thưởng và quảng cáo toàn màn hình sau khi xếp xong | 5 |
 | P9 | Báo lỗi crash | 5 |
+| P10 | Nhiều ngôn ngữ, theo đợt trong [I18N.md](I18N.md) | 6 |
 
 ### Nên có
 | Mã | Chức năng | Giai đoạn |
@@ -108,7 +109,7 @@ Ghi nhận ngày 01/01/2027 từ trang chơi và trang hướng dẫn của Jigi
 | C6 | Chia sẻ ảnh đã hoàn thành |
 | C7 | Trên 300 mảnh, tối ưu cho máy tính bảng |
 | C8 | Sao lưu tiến độ, bảng xếp hạng |
-| C9 | Thêm ngôn ngữ, bản iOS |
+| C9 | Bản iOS |
 
 ### Không làm ở bản đầu
 Tài khoản, bình luận, nhắn tin, đăng ảnh công khai. Các chức năng này cần server, chi phí vận hành và kiểm duyệt nội dung.
@@ -123,7 +124,7 @@ Giai đoạn đang làm được ghi ở [ROADMAP.md](ROADMAP.md).
 | 3 | MVP | B7, B8, P1–P7 | Thoát ra vào lại chơi tiếp được |
 | 4 | Hoàn thiện | N1–N8 | 300 mảnh vẫn kéo mượt trên máy yếu |
 | 5 | Quảng cáo | B10, P8, P9 | Quảng cáo test chạy đúng, không chen ngang lúc xếp |
-| 6 | Closed test | B9, trang Google Play, khóa ký | Ít nhất 12 người test liên tục 14 ngày |
+| 6 | Closed test | B9, P10, trang Google Play, khóa ký | Ít nhất 12 người test liên tục 14 ngày |
 | 7 | Phát hành | Bật quảng cáo thật | App công khai trên Google Play |
 | 8 | Tăng trưởng | Chọn từ C1–C9 theo phản hồi | Người chơi quay lại đều |
 
