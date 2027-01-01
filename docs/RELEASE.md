@@ -7,10 +7,10 @@
 ## Các bước
 1. Tạo `release/x.y.z` từ `develop`, tăng `versionName` và `versionCode`.
 2. Làm hết danh sách kiểm tra trong [TESTING.md](TESTING.md).
-3. Mở PR vào `main`, merge bằng merge commit.
+3. Mở PR vào `main`, chủ dự án duyệt rồi merge bằng merge commit.
 4. Gắn tag `vx.y.z` trên `main`. CI tạo file AAB.
 5. Tải AAB lên Google Play, phát hành dần theo phần trăm.
-6. Mở PR đưa `release/x.y.z` về `develop`.
+6. Đưa `main` về `develop` theo [GIT_WORKFLOW.md](GIT_WORKFLOW.md).
 
 ## Khóa ký
 - Không đưa lên git. Giữ ít nhất hai bản sao ở nơi an toàn.

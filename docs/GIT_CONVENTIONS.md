@@ -1,6 +1,6 @@
 # Quy tắc viết commit, nhánh và PR
 
-Quy trình nhánh và cách merge nằm ở [CONTRIBUTING.md](../CONTRIBUTING.md). File này quy định **cách viết**.
+Quy trình nhánh và cách merge nằm ở [GIT_WORKFLOW.md](GIT_WORKFLOW.md). File này quy định **cách viết**.
 
 ## Quy tắc chung
 - Tên nhánh, commit, tên PR, mô tả PR, tag và ghi chú phát hành: **viết bằng tiếng Anh**.
@@ -16,7 +16,7 @@ Quy trình nhánh và cách merge nằm ở [CONTRIBUTING.md](../CONTRIBUTING.md
 | `feature/piece-snapping` | `feature/hut-manh-ghep` |
 | `fix/zoom-crash-on-rotate` | `fix/bug1` |
 
-Các loại nhánh xem ở [CONTRIBUTING.md](../CONTRIBUTING.md#nhánh).
+Các loại nhánh xem ở [GIT_WORKFLOW.md](GIT_WORKFLOW.md#các-nhánh).
 
 ## Commit
 ```
