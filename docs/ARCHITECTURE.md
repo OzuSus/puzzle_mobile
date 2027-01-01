@@ -1,52 +1,52 @@
-# Kiến trúc
+# Architecture
 
-## Nguyên tắc
-Chia theo module Gradle để ranh giới được trình biên dịch kiểm soát, không chỉ là quy ước.
+## Principle
+The app is split into Gradle modules, so the compiler enforces the boundaries instead of convention alone.
 
 ```
-app/                  Điểm khởi động, điều hướng, ghép các module
+app/                  Entry point, navigation, wires the modules together
 core/
-  engine/             Luật xếp hình, Kotlin thuần, không có Android
-  designsystem/       Màu, chữ, theme, thành phần UI dùng chung
+  engine/             Puzzle rules in plain Kotlin, no Android
+  designsystem/       Colours, type, theme, shared UI components
 feature/
-  home/               Màn hình chính
-build-logic/          Cấu hình Gradle dùng chung cho các module
+  home/               Home screen
+build-logic/          Gradle configuration shared by all modules
 ```
 
-Chiều phụ thuộc: `app` → `feature:*` → `core:*`
+Dependency direction: `app` -> `feature:*` -> `core:*`
 
-- `feature` **không** phụ thuộc `feature` khác. Chuyển màn hình do `app` xử lý qua callback.
-- `core` **không** phụ thuộc `feature` hoặc `app`.
-- `core:engine` không phụ thuộc module nào và không dùng Android, nên test chạy nhanh.
-- Mặc định dùng `implementation`, chỉ dùng `api` khi có lý do rõ ràng.
+- A `feature` must **not** depend on another `feature`. `app` handles navigation between screens through callbacks.
+- `core` must **not** depend on `feature` or `app`.
+- `core:engine` depends on no other module and does not use Android, so its tests run fast.
+- Use `implementation` by default, and `api` only with a clear reason.
 
-## Module dự kiến
-Chỉ tạo khi bắt đầu có code thật, tránh module rỗng.
+## Planned modules
+Create a module only when it has real code. Avoid empty modules.
 
-| Module | Nhiệm vụ | Giai đoạn |
+| Module | Responsibility | Phase |
 |---|---|---|
-| `feature:game` | Bàn chơi: vẽ, kéo thả, zoom | 2 |
-| `core:data` | Kho ảnh, tiến độ, cài đặt | 3 |
-| `feature:gallery`, `feature:settings` | Chọn ảnh, cài đặt | 3 |
-| `core:ads` | AdMob, xin đồng ý quảng cáo | 5 |
-| `core:analytics` | Thống kê, báo lỗi | 5 |
+| `feature:game` | Board: drawing, dragging, zooming | 2 |
+| `core:data` | Pictures, progress, settings | 3 |
+| `feature:gallery`, `feature:settings` | Picture selection, settings | 3 |
+| `core:ads` | AdMob, ad consent | 5 |
+| `core:analytics` | Statistics, crash reports | 5 |
 
-## Thêm module mới
-1. Tạo thư mục, ví dụ `feature/game/`, kèm `build.gradle.kts`:
+## Adding a module
+1. Create the folder, for example `feature/game/`, with a `build.gradle.kts`:
    ```kotlin
    plugins { id("ozu.android.feature") }
    android { namespace = "ozu.puzzle.feature.game" }
    ```
-2. Thêm `include(":feature:game")` vào `settings.gradle.kts`.
-3. Package phải trùng namespace. Tài nguyên đặt tiền tố theo module: `game_title`.
+2. Add `include(":feature:game")` to `settings.gradle.kts`.
+3. The package must match the namespace. Prefix resources with the module name: `game_title`.
 
-Plugin có sẵn: `ozu.android.application`, `ozu.android.library.compose`, `ozu.android.feature`, `ozu.jvm.library`.
+Available plugins: `ozu.android.application`, `ozu.android.library.compose`, `ozu.android.feature`, `ozu.jvm.library`.
 
-## Bên trong một feature
+## Inside a feature
 ```
 feature/game/src/main/kotlin/ozu/puzzle/feature/game/
-  GameScreen.kt       Giao diện, nhận state và phát sự kiện
-  GameViewModel.kt    Giữ state, gọi core
-  GameUiState.kt      Dữ liệu cho giao diện
+  GameScreen.kt       UI, receives state and emits events
+  GameViewModel.kt    Holds state, calls core
+  GameUiState.kt      Data for the UI
 ```
-Dữ liệu đi xuống qua state, sự kiện đi lên qua callback.
+Data flows down as state, events flow up as callbacks.

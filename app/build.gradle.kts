@@ -7,11 +7,11 @@ android {
 
     defaultConfig {
         applicationId = "ozu.puzzle"
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
 
-    // CI truyền khóa ký qua biến môi trường; không có thì bản release không được ký.
+    // CI passes the signing key through environment variables. Without it, the release build is unsigned.
     val keystorePath = providers.environmentVariable("KEYSTORE_PATH").orNull
     if (keystorePath != null) {
         signingConfigs.create("release") {
@@ -22,7 +22,23 @@ android {
         }
     }
 
+    androidResources {
+        // Builds the language list from the values-* folders, so Android 13+ can offer a per-app language.
+        generateLocaleConfig = true
+    }
+
+    bundle {
+        language {
+            // Players may pick a language other than the device language, so the package must contain all of them.
+            enableSplit = false
+        }
+    }
+
     buildTypes {
+        debug {
+            // Adds en-XA (long text) and ar-XB (right to left) for layout checks.
+            isPseudoLocalesEnabled = true
+        }
         release {
             signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true

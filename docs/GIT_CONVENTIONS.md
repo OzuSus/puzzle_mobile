@@ -1,34 +1,33 @@
-# Quy tắc viết commit, nhánh và PR
+# Writing commits, branches and pull requests
 
-Quy trình nhánh và cách merge nằm ở [GIT_WORKFLOW.md](GIT_WORKFLOW.md). File này quy định **cách viết**.
+The branch workflow and merge methods are in [GIT_WORKFLOW.md](GIT_WORKFLOW.md). This file covers **how to write them**.
 
-## Quy tắc chung
-- Tên nhánh, commit, tên PR, mô tả PR, tag và ghi chú phát hành: **viết bằng tiếng Anh**.
-- Workflow CI/CD (tên bước, thông báo, comment) và [CI_CD.md](CI_CD.md): **viết bằng tiếng Anh**.
-- **Không ghi AI là tác giả.** Không thêm `Co-Authored-By: Claude`, `Generated with Claude Code` hoặc dòng tương tự ở commit và PR.
-- Tác giả commit là tài khoản GitHub **OzuSus**.
+## General rules
+- Write branch names, commits, pull requests, tags and release notes **in English**. The same applies to code, comments and documentation, see [CODE_STYLE.md](CODE_STYLE.md).
+- **Do not credit AI as an author.** Do not add `Co-Authored-By: Claude`, `Generated with Claude Code` or similar lines to commits or pull requests.
+- The commit author is the **OzuSus** GitHub account. Other contributors use their own account.
 
-## Tên nhánh
-`<type>/<short-description>`: chữ thường, nối bằng dấu gạch ngang.
+## Branch names
+`<type>/<short-description>`: lower case, words joined with hyphens.
 
-| Đúng | Sai |
+| Good | Bad |
 |---|---|
-| `feature/piece-snapping` | `feature/hut-manh-ghep` |
+| `feature/piece-snapping` | `feature/new` |
 | `fix/zoom-crash-on-rotate` | `fix/bug1` |
 
-Các loại nhánh xem ở [GIT_WORKFLOW.md](GIT_WORKFLOW.md#các-nhánh).
+Branch types are listed in [GIT_WORKFLOW.md](GIT_WORKFLOW.md#branches).
 
-## Commit
+## Commits
 ```
 <type>: <summary>
 
 <body: what changed and why, when the summary is not enough>
 ```
 - `type`: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `chore`.
-- Summary dùng động từ nguyên mẫu (`add`, `fix`, không phải `added`), tối đa 72 ký tự, không có dấu chấm cuối.
-- Mỗi commit một thay đổi có ý nghĩa. Không dùng `update`, `fix bug`, `wip`.
+- Start the summary with a verb in the imperative (`add`, `fix`, not `added`). Use at most 72 characters and no final full stop.
+- One meaningful change per commit. Avoid `update`, `fix bug` and `wip`.
 
-Ví dụ:
+Example:
 ```
 feat: snap pieces to their neighbours
 
@@ -36,18 +35,18 @@ Pieces released within 12dp of a matching edge now lock together,
 so players do not need pixel-perfect placement on small screens.
 ```
 
-## Pull request
-Tên PR theo cùng định dạng với commit, vì nó thành tên commit khi squash.
+## Pull requests
+The title uses the same format as a commit, because it becomes the commit title after a squash.
 
-Mô tả phải **chi tiết**, đủ để người chưa xem code hiểu được. Điền đủ các mục trong [mẫu PR](../.github/pull_request_template.md):
+The description must be **detailed** enough for someone who has not seen the code. Fill in every section of the [template](../.github/pull_request_template.md):
 
-| Mục | Cần viết |
+| Section | What to write |
 |---|---|
-| Summary | PR làm gì, trong 1–3 câu |
-| Why | Vấn đề hoặc nhu cầu dẫn đến thay đổi |
-| Changes | Từng thay đổi chính, theo module hoặc file |
-| Testing | Lệnh đã chạy và kết quả, thiết bị đã thử |
-| Screenshots | Ảnh trước và sau nếu đổi giao diện, không thì ghi `N/A` |
-| Risks and limitations | Rủi ro, phần chưa làm hoặc chưa kiểm tra |
+| Summary | What the pull request does, in 1-3 sentences |
+| Why | The problem or need behind the change |
+| Changes | Each key change, grouped by module or file |
+| Testing | Commands run with their results, devices tried |
+| Screenshots | Before and after for UI changes, otherwise `N/A` |
+| Risks and limitations | Risks, work left out, anything not verified |
 
-Chỉ ghi kết quả test đã chạy thật. Mục không áp dụng thì ghi `N/A`, không xóa.
+List only tests that were actually run. Write `N/A` for sections that do not apply instead of deleting them.

@@ -1,17 +1,20 @@
-# Đóng góp vào dự án
+# Contributing
 
-1. Tạo nhánh từ `develop`, mỗi nhánh một task.
-2. Viết code kèm test.
-3. Chạy `./gradlew check assembleDebug`.
-4. Mở PR vào `develop`, điền đủ mẫu PR bằng tiếng Anh.
-5. CI đạt và đã xem lại thay đổi thì mới merge.
+1. Create a branch from `develop`, one branch per task.
+2. Write code with tests.
+3. Run `./gradlew check assembleDebug`.
+4. Open a pull request into `develop` and fill in the whole template.
+5. Merge only after CI passes and the change has been reviewed.
 
-Mỗi PR chỉ làm một việc. Nếu vượt khoảng 400 dòng code, hãy cân nhắc tách nhỏ.
+Each pull request does one thing. Consider splitting it above roughly 400 lines of code.
 
-**Không push thẳng vào `main` hoặc `develop`.**
+**Never push directly to `main` or `develop`.**
 
-## Đọc thêm
-- [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md): nhánh, merge, phát hành, sửa gấp
-- [docs/GIT_CONVENTIONS.md](docs/GIT_CONVENTIONS.md): cách viết tên nhánh, commit, PR
-- [docs/CODE_STYLE.md](docs/CODE_STYLE.md): quy tắc code
-- [docs/TESTING.md](docs/TESTING.md): kiểm thử
+Everything in the repository is written in English: code, comments, documentation, commits and pull requests.
+
+## Read more
+- [docs/SETUP.md](docs/SETUP.md): environment setup
+- [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md): branches, merging, releases, hotfixes
+- [docs/GIT_CONVENTIONS.md](docs/GIT_CONVENTIONS.md): how to write branches, commits and pull requests
+- [docs/CODE_STYLE.md](docs/CODE_STYLE.md): coding rules
+- [docs/TESTING.md](docs/TESTING.md): testing

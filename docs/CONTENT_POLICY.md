@@ -1,16 +1,16 @@
-# Nội dung, quảng cáo, riêng tư
+# Content, ads and privacy
 
-## Ảnh và âm thanh
-- Chỉ dùng nội dung tự tạo hoặc có giấy phép thương mại.
-- Ghi nguồn, tác giả, giấy phép của từng file trước khi đưa vào app.
-- Không dùng tên, logo, ảnh hoặc giao diện sao chép từ Jigidi hay game khác.
+## Images and sounds
+- Use only original content or content with a commercial licence.
+- Record the source, author and licence of every file before adding it to the app. See [ASSETS.md](ASSETS.md).
+- Do not use the name, logo or images of Jigidi or any other game, and do not copy their interface.
 
-## Quảng cáo
-- Khi phát triển và test chỉ dùng ID test của AdMob. Không tự bấm quảng cáo thật.
-- Không hiện quảng cáo khi người chơi đang xếp, trừ quảng cáo có thưởng do họ chủ động mở.
-- Xin đồng ý trước khi tải quảng cáo ở khu vực bắt buộc.
+## Ads
+- Use only AdMob test IDs during development and testing. Never click real ads yourself.
+- Do not show ads while a game is in progress, except rewarded ads that the player chooses to open.
+- Ask for consent before loading ads in regions that require it.
 
-## Riêng tư
-- Chỉ xin quyền thật sự cần. Chọn ảnh bằng Photo Picker, không xin quyền đọc bộ nhớ.
-- Ảnh của người chơi ở lại trên máy, không tải lên server.
-- Thêm SDK mới phải xem lại chính sách riêng tư và mục Data safety.
+## Privacy
+- Request only the permissions the app really needs. Use the Photo Picker for photos, without storage permission.
+- Player photos stay on the device and are never uploaded.
+- When adding an SDK, review the privacy policy and the Data safety form.

@@ -1,1 +1,1 @@
-// Cấu hình chung của các module nằm trong build-logic/.
+// Configuration shared by all modules lives in build-logic/.
