@@ -4,7 +4,7 @@
 | Loại | Vị trí | Dùng cho | Chạy | CI |
 |---|---|---|---|---|
 | Unit | `src/test` | Luật game, ViewModel, dữ liệu | `./gradlew test` | Có |
-| Thiết bị | `src/androidTest` | Giao diện, thao tác, lưu dữ liệu | `./gradlew connectedDebugAndroidTest` | Chưa, chỉ build |
+| Thiết bị | `src/androidTest` | Giao diện, thao tác, lưu dữ liệu | `./gradlew connectedDebugAndroidTest` | Có, trên API 24 và 36 |
 | Lint, ktlint | – | Lỗi Android, định dạng code | `./gradlew check` | Có |
 | Thủ công | Máy thật | Cảm giác kéo thả, độ mượt | Danh sách bên dưới | – |
 
@@ -57,7 +57,7 @@ Mã chức năng xem ở [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
 | Máy thường dùng | Điện thoại của chủ dự án | Mỗi chức năng mới |
 | Máy tính bảng | Từ 600dp | Trước closed test |
 
-**Đã chạy đến nay:** 2 test thiết bị trên máy ảo Android 15 (API 35). Chưa chạy trên API 24, API 36 và máy thật.
+CI chạy test thiết bị trên máy ảo API 24 và API 36 cho mỗi PR có thay đổi code. Chưa chạy trên máy thật.
 
 ## Kiểm tra thủ công trước khi phát hành
 **Cài đặt và vòng đời**
