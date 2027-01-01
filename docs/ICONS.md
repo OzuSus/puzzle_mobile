@@ -35,9 +35,9 @@
 Chỉ thêm icon khi màn hình cần dùng. Thêm icon mới thì cập nhật bảng này.
 
 ## Icon của app
-**Trạng thái:** đang là icon mặc định của Android Studio. Phải thay trước giai đoạn 6.
+**Trạng thái:** đã có icon riêng. Chủ dự án có thể đổi thiết kế trước giai đoạn 6.
 
-Ý tưởng: một mảnh ghép màu kem trên nền xanh `#1F5FA8`, một khớp màu cam `#FFB870`. Không có chữ, không giống logo của game khác.
+Thiết kế: một mảnh ghép màu kem trên nền xanh `#1F5FA8`, khớp bên phải màu cam `#FFB870`. Không có chữ, không giống logo của game khác.
 
 | Lớp | Yêu cầu |
 |---|---|
@@ -45,7 +45,7 @@ Chỉ thêm icon khi màn hình cần dùng. Thêm icon mới thì cập nhật 
 | Background | Vector hoặc một màu, phủ kín 108×108dp |
 | Monochrome | Hình một màu riêng, không dùng chung foreground có gradient |
 
-File nằm ở `app/src/main/res/`: `mipmap-anydpi-v26/` cho adaptive icon, `mipmap-*dpi/` cho Android 7 (app hỗ trợ từ API 24).
+File nằm ở `app/src/main/res/`: `mipmap-anydpi-v26/` cho adaptive icon, `mipmap-*dpi/` cho Android 7 (app hỗ trợ từ API 24). Khi sửa thiết kế phải cập nhật cả hai.
 
 Kiểm tra: khung tròn, bo góc và giọt nước, icon theo theme trên Android 13 trở lên, nền sáng và tối, nhìn rõ ở 48px.
 
