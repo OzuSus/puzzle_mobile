@@ -7,9 +7,9 @@ targetSdk = "36"
 minSdk = "24"
 activityCompose = "1.11.0"
 composeBom = "2025.10.01"
-espressoCore = "3.6.1"
+espressoCore = "3.7.0"
 junit = "4.13.2"
-junitVersion = "1.2.1"
+junitVersion = "1.3.0"
 
 [libraries]
 activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
