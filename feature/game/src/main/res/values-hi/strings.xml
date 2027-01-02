@@ -1,5 +1,6 @@
 <resources>
     <string name="game_back">वापस</string>
+    <string name="game_fit_board">पूरा बोर्ड दिखाएँ</string>
     <string name="game_load_error">तस्वीर खोली नहीं जा सकी।</string>
     <string name="game_retry">फिर कोशिश करें</string>
     <string name="game_picture_mountain_lake">पहाड़ी झील पर लाल पाल वाली नाव</string>

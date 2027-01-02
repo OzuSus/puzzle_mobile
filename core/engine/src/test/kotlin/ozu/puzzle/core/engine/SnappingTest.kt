@@ -129,7 +129,7 @@ class SnappingTest {
 
     @Test
     fun `released piece stays above pieces of the same size`() {
-        val state = stateOf(loose(0, 300f, 300f), loose(5, 320f, 320f)).bringToFront(0)
+        val state = stateOf(loose(0, 300f, 300f), loose(5, 320f, 320f))
 
         assertEquals(listOf(5, 0), state.release(0, limit).state.groups.map { it.pieces.single() })
     }
@@ -172,7 +172,7 @@ class SnappingTest {
             for (piece in 1 until layout.grid.pieceCount) {
                 val neighbour = layout.grid.neighboursOf(piece).first()
                 val distance = state.groupOf(neighbour).offset - state.groupOf(piece).offset + Point(3f, -2f)
-                val result = state.bringToFront(piece).moveBy(piece, distance).release(piece, layout.snapLimit(8f))
+                val result = state.moveBy(piece, distance).release(piece, layout.snapLimit(8f))
                 state = result.state
                 if (result.isCompletion) completions++
             }

@@ -1,5 +1,6 @@
 <resources>
     <string name="game_back">Tagasi</string>
+    <string name="game_fit_board">Näita kogu lauda</string>
     <string name="game_load_error">Pilti ei õnnestunud avada.</string>
     <string name="game_retry">Proovi uuesti</string>
     <string name="game_picture_mountain_lake">Punane purjekas mägijärvel</string>

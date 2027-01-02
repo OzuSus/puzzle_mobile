@@ -4,10 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -15,15 +17,20 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -43,12 +50,15 @@ import ozu.puzzle.core.designsystem.R as DesignR
 fun GameScreen(
     uiState: GameUiState,
     onStart: (screenAspectRatio: Float) -> Unit,
+    onRelease: (PieceRelease) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.safeDrawingPadding()) {
-            GameTopBar(progress = (uiState as? GameUiState.Playing)?.puzzle?.progress, onBack = onBack)
+            val game = uiState as? GameUiState.Playing
+            val controller = game?.let { rememberBoardController(it, onRelease) }
+            GameTopBar(progress = game?.puzzle?.progress, onBack = onBack)
 
             var aspectRatio by remember { mutableFloatStateOf(1f) }
             Box(
@@ -66,16 +76,44 @@ fun GameScreen(
 
                     GameUiState.Error -> LoadError(onRetry = { onStart(aspectRatio) })
 
-                    is GameUiState.Playing -> {
+                    is GameUiState.Playing -> if (controller != null) {
                         val title = stringResource(PuzzlePicture.MountainLake.title)
                         PuzzleBoard(
                             puzzle = uiState.puzzle,
                             pieces = uiState.pieces,
+                            controller = controller,
                             modifier = Modifier.fillMaxSize().semantics { contentDescription = title }
                         )
                     }
                 }
             }
+            if (controller != null) GameTools(onShowWholeBoard = controller::showWholeBoard)
+        }
+    }
+}
+
+/** Keeps the zoom level and the dragged piece as long as the same game is on screen. */
+@Composable
+private fun rememberBoardController(game: GameUiState.Playing, onRelease: (PieceRelease) -> Unit): BoardController {
+    val density = LocalDensity.current.density
+    val scope = rememberCoroutineScope()
+    val currentOnRelease by rememberUpdatedState(onRelease)
+    val controller =
+        remember(game.cut, density) {
+            BoardController(game.puzzle, game.cut, density, scope, onRelease = { currentOnRelease(it) })
+        }
+    SideEffect { controller.puzzle = game.puzzle }
+    return controller
+}
+
+/** Tools for the board, within reach of the thumb. */
+@Composable
+private fun GameTools(onShowWholeBoard: () -> Unit) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+        TextButton(onClick = onShowWholeBoard) {
+            Icon(painterResource(DesignR.drawable.ic_fit_board_24), contentDescription = null)
+            Spacer(Modifier.width(PuzzleSpacing.xs))
+            Text(stringResource(R.string.game_fit_board))
         }
     }
 }
@@ -121,11 +159,11 @@ private fun LoadError(onRetry: () -> Unit) {
 @Preview
 @Composable
 private fun GameScreenLoadingPreview() {
-    PuzzleTheme { GameScreen(GameUiState.Loading, onStart = {}, onBack = {}) }
+    PuzzleTheme { GameScreen(GameUiState.Loading, onStart = {}, onRelease = {}, onBack = {}) }
 }
 
 @Preview
 @Composable
 private fun GameScreenErrorPreview() {
-    PuzzleTheme { GameScreen(GameUiState.Error, onStart = {}, onBack = {}) }
+    PuzzleTheme { GameScreen(GameUiState.Error, onStart = {}, onRelease = {}, onBack = {}) }
 }

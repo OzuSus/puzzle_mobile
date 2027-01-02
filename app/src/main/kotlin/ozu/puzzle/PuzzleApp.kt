@@ -31,6 +31,7 @@ internal fun PuzzleApp(gameViewModel: GameViewModel) {
                 GameScreen(
                     uiState = gameViewModel.uiState,
                     onStart = gameViewModel::start,
+                    onRelease = gameViewModel::release,
                     onBack = { screen = Screen.Home }
                 )
         }
