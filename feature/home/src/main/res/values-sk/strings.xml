@@ -1,4 +1,4 @@
 <resources>
     <string name="home_title">Puzzle</string>
-    <string name="home_coming_soon">Hracia plocha sa pripravuje.</string>
+    <string name="home_play">Hrať</string>
 </resources>

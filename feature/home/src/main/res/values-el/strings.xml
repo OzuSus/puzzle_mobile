@@ -1,4 +1,4 @@
 <resources>
     <string name="home_title">Παζλ</string>
-    <string name="home_coming_soon">Ο πίνακας του παζλ έρχεται σύντομα.</string>
+    <string name="home_play">Παίξε</string>
 </resources>

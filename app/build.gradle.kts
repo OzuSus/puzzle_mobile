@@ -53,6 +53,7 @@ android {
 
 dependencies {
     implementation(project(":core:designsystem"))
+    implementation(project(":feature:game"))
     implementation(project(":feature:home"))
     implementation(libs.activity.compose)
 }

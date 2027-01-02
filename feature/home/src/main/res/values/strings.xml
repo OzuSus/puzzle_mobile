@@ -1,4 +1,5 @@
 <resources>
     <string name="home_title">Puzzle</string>
-    <string name="home_coming_soon">The puzzle board is on its way.</string>
+    <!-- Button that opens the puzzle -->
+    <string name="home_play">Play</string>
 </resources>
