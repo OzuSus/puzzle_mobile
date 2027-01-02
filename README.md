@@ -34,3 +34,6 @@ See [docs/SETUP.md](docs/SETUP.md) for the full setup.
 | [docs/ASSETS.md](docs/ASSETS.md) | Choosing and crediting images and sounds |
 | [docs/SEO.md](docs/SEO.md) | Store listing, website and search rules |
 | [docs/CONTENT_POLICY.md](docs/CONTENT_POLICY.md) | Image rights, ads, privacy |
+
+## Licence
+All rights reserved. The code is public for viewing and contributing, but it is not open source. See [LICENSE](LICENSE).
