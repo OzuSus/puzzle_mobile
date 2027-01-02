@@ -4,4 +4,5 @@
     <string name="game_load_error">No se pudo abrir la imagen.</string>
     <string name="game_retry">Intentar de nuevo</string>
     <string name="game_picture_mountain_lake">Velero rojo en un lago de montaña</string>
+    <string name="game_completed">¡Rompecabezas completado!</string>
 </resources>

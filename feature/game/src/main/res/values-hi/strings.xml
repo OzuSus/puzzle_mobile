@@ -4,4 +4,5 @@
     <string name="game_load_error">तस्वीर खोली नहीं जा सकी।</string>
     <string name="game_retry">फिर कोशिश करें</string>
     <string name="game_picture_mountain_lake">पहाड़ी झील पर लाल पाल वाली नाव</string>
+    <string name="game_completed">पहेली पूरी हुई!</string>
 </resources>

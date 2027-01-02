@@ -4,4 +4,5 @@
     <string name="game_load_error">Bilden kunde inte öppnas.</string>
     <string name="game_retry">Försök igen</string>
     <string name="game_picture_mountain_lake">Röd segelbåt på en fjällsjö</string>
+    <string name="game_completed">Pusslet är klart!</string>
 </resources>

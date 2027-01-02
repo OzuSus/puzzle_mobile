@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
@@ -33,7 +34,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -87,10 +90,20 @@ fun GameScreen(
                     }
                 }
             }
-            if (controller != null) GameTools(onShowWholeBoard = controller::showWholeBoard)
+            // Always takes the same space, because the board starts with the shape of the remaining area.
+            Box(
+                modifier = Modifier.fillMaxWidth().heightIn(min = toolsHeight),
+                contentAlignment = Alignment.Center
+            ) {
+                if (game != null && controller != null) {
+                    if (game.puzzle.isComplete) CompletedMessage() else GameTools(controller::showWholeBoard)
+                }
+            }
         }
     }
 }
+
+private val toolsHeight = PuzzleSpacing.xxl + PuzzleSpacing.xs
 
 /** Keeps the zoom level and the dragged piece as long as the same game is on screen. */
 @Composable
@@ -106,15 +119,29 @@ private fun rememberBoardController(game: GameUiState.Playing, onRelease: (Piece
     return controller
 }
 
+/** Takes the place of the tools, so that nothing covers the finished picture. */
+@Composable
+private fun CompletedMessage() {
+    Text(
+        text = stringResource(R.string.game_completed),
+        // Screen readers announce the message as soon as it appears.
+        modifier =
+        Modifier
+            .padding(horizontal = PuzzleSpacing.md)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+        style = MaterialTheme.typography.headlineSmall,
+        color = MaterialTheme.colorScheme.primary,
+        textAlign = TextAlign.Center
+    )
+}
+
 /** Tools for the board, within reach of the thumb. */
 @Composable
 private fun GameTools(onShowWholeBoard: () -> Unit) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-        TextButton(onClick = onShowWholeBoard) {
-            Icon(painterResource(DesignR.drawable.ic_fit_board_24), contentDescription = null)
-            Spacer(Modifier.width(PuzzleSpacing.xs))
-            Text(stringResource(R.string.game_fit_board))
-        }
+    TextButton(onClick = onShowWholeBoard) {
+        Icon(painterResource(DesignR.drawable.ic_fit_board_24), contentDescription = null)
+        Spacer(Modifier.width(PuzzleSpacing.xs))
+        Text(stringResource(R.string.game_fit_board))
     }
 }
 

@@ -4,4 +4,5 @@
     <string name="game_load_error">Impossibile aprire l\'immagine.</string>
     <string name="game_retry">Riprova</string>
     <string name="game_picture_mountain_lake">Barca a vela rossa su un lago di montagna</string>
+    <string name="game_completed">Puzzle completato!</string>
 </resources>

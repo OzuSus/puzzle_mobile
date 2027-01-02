@@ -4,4 +4,5 @@
     <string name="game_load_error">A képet nem sikerült megnyitni.</string>
     <string name="game_retry">Újra</string>
     <string name="game_picture_mountain_lake">Piros vitorlás egy hegyi tavon</string>
+    <string name="game_completed">Kész a kirakó!</string>
 </resources>

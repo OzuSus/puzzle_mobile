@@ -1,6 +1,7 @@
 package ozu.puzzle.feature.game
 
 import android.app.Application
+import android.os.SystemClock
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +40,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** Call this when the player wants to play. A finished puzzle makes room for a new one, a started one goes on. */
+    fun onPlay() {
+        val game = uiState as? GameUiState.Playing ?: return
+        if (game.puzzle.isComplete) uiState = GameUiState.Loading
+    }
+
     fun release(release: PieceRelease) {
         val game = uiState as? GameUiState.Playing ?: return
         val result =
@@ -49,13 +56,17 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun createGame(screenAspectRatio: Float, seed: Long): GameUiState = try {
+        val startTime = SystemClock.elapsedRealtime()
         val picture =
             checkNotNull(getApplication<Application>().resources.decodePicture(PuzzlePicture.MountainLake.image))
         val layout = PuzzleLayout.forImage(picture.width, picture.height, TARGET_PIECES)
         val cut = PuzzleCut(layout, seed)
         val pieces = PieceImages.cut(picture, cut)
         picture.recycle()
-        GameUiState.Playing(shuffledPuzzle(layout, BoardSize.forPicture(layout, screenAspectRatio), seed), cut, pieces)
+        val puzzle = shuffledPuzzle(layout, BoardSize.forPicture(layout, screenAspectRatio), seed)
+        // Needed to compare devices, see docs/PERFORMANCE.md.
+        Log.i(TAG, "Created ${layout.grid.pieceCount} pieces in ${SystemClock.elapsedRealtime() - startTime} ms")
+        GameUiState.Playing(puzzle, cut, pieces)
     } catch (e: IllegalStateException) {
         Log.e(TAG, "Picture cannot be decoded", e)
         GameUiState.Error

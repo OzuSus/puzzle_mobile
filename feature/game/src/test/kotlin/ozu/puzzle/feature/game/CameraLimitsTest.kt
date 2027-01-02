@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Size
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import ozu.puzzle.core.engine.BoardSize
+import ozu.puzzle.core.engine.Point
 
 class CameraLimitsTest {
     private val board = BoardSize(1000f, 1000f)
@@ -53,6 +54,15 @@ class CameraLimitsTest {
         val moved = limits.move(camera, pan = Offset(30f, -20f), zoom = 1f, focus = center)
 
         assertEquals(camera.offset + Offset(30f, -20f), moved.offset)
+    }
+
+    @Test
+    fun `area is shown in the middle of the screen`() {
+        // 250 x 300 board units fit twice as large.
+        val camera = limits.show(Point(400f, 300f), width = 250f, height = 300f)
+
+        assertEquals(2f, camera.scale)
+        assertEquals(Point(525f, 450f), camera.toBoard(center))
     }
 
     @Test

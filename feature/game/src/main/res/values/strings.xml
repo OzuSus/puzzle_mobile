@@ -7,4 +7,6 @@
     <string name="game_retry">Try again</string>
     <!-- Name of a puzzle picture -->
     <string name="game_picture_mountain_lake">Red sailboat on a mountain lake</string>
+    <!-- Shown when all pieces are joined -->
+    <string name="game_completed">Puzzle complete!</string>
 </resources>
