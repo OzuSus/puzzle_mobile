@@ -47,7 +47,7 @@ Feature IDs are defined in [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
 | B6 Completion | Reported once, when all pieces are in one group |
 | B8 Autosave | Saving and reopening gives an identical game. A damaged or missing file does not crash the app. Data from older versions can be read |
 | P8 Ads | The game works when no ad loads. The reward is given only after the ad is finished |
-| P10 Languages | Every supported language is complete and offered by the system |
+| P10 Languages | Every supported language is complete and offered by the system. The app is in English on devices in other languages. A chosen language survives every launch |
 
 ## Devices
 | Group | Configuration | When |
@@ -58,7 +58,7 @@ Feature IDs are defined in [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
 | Everyday device | The owner's phone | Every new feature |
 | Tablet | 600dp and wider | Before the closed test |
 
-CI runs the device tests on API 24 and API 36 emulators for every pull request that changes code. The app has not been tested on a real device yet.
+CI runs the device tests on API 24 and API 36 emulators for every pull request that changes code. The app has been opened on a real Xiaomi phone, the everyday device of the owner. It has not been tested on a low-end device yet.
 
 ## Manual checklist before a release
 **Installation and lifecycle**
