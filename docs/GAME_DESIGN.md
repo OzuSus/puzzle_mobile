@@ -27,10 +27,12 @@ There is no losing, no time limit and no move limit.
 - Every shared edge has one joint: a tab on one side and a matching socket on the other. Both cut lines are identical.
 - Edges on the border of the picture are flat.
 - The direction, position and size of each joint vary slightly with the **seed**. The same picture, grid and seed always give the same result.
+- The **piece side** in this document is the shorter side of a piece without its tabs.
 - A joint is about 20-25% of the piece side high and never touches the joint of a neighbouring edge.
 
 ## Coordinates
 - Piece positions are stored in **board coordinates**, not screen pixels. Zooming and panning never change them.
+- One board unit is 1/1000 of the long side of the finished picture, so positions do not depend on the image resolution or the device.
 - The board is larger than the finished picture, to leave room for scattered pieces.
 
 ## Shuffling
