@@ -11,6 +11,7 @@ Colours, type, spacing and shapes are implemented. Board backgrounds that the pl
 | `PuzzleTypography.kt` | Type, `withTabularNumbers()` for the timer |
 | `PuzzleShapes.kt` | Corner radii |
 | `PuzzleSpacing.kt` | Spacing |
+| `PuzzleBoardColors.kt` | Board background, shadow and edge lines of the pieces |
 
 ## Look
 A warm paper background, blue as the accent and orange for rewards. The background stays neutral so that it does not compete with the picture.
@@ -56,6 +57,15 @@ The player chooses one. It does not depend on the light or dark theme, because d
 | Grey | `#8C8F94` |
 | Moss | `#3F5147` |
 | Charcoal | `#24262A` |
+
+Only Paper is implemented. The others come with feature N5.
+
+### Pieces
+| Part | Colour | Opacity |
+|---|---|---|
+| Shadow | `#000000` | 40% |
+| Edge line towards the light (top left) | `#FFFFFF` | 50% |
+| Edge line away from the light | `#000000` | 45% |
 
 ## Type
 Use the system font. It covers the scripts of all supported languages and adds nothing to the app size.
