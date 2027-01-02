@@ -13,4 +13,4 @@
 ## Privacy
 - Request only the permissions the app really needs. Use the Photo Picker for photos, without storage permission.
 - Player photos stay on the device and are never uploaded.
-- When adding an SDK, review the privacy policy and the Data safety form.
+- When adding an SDK, a permission or any data transfer, update [PRIVACY_POLICY.md](PRIVACY_POLICY.md) and its Data safety table in the same pull request.
