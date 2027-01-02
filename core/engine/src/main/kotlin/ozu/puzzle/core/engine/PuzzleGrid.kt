@@ -13,6 +13,10 @@ data class PuzzleGrid(val rows: Int, val columns: Int) {
 
     val pieceCount: Int get() = rows * columns
 
+    fun rowOf(piece: Int): Int = piece / columns
+
+    fun columnOf(piece: Int): Int = piece % columns
+
     companion object {
         const val MIN_SIDE = 2
 
