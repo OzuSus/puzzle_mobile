@@ -1,10 +1,13 @@
 package ozu.puzzle
 
 import android.app.LocaleConfig
+import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import android.os.LocaleList
 import android.view.View
+import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
@@ -39,6 +42,61 @@ class LanguageTest {
         val english = context.forLanguage("en").getString(HomeR.string.home_coming_soon)
 
         assertEquals(english, context.forLanguage("sw").getString(HomeR.string.home_coming_soon))
+    }
+
+    @Test
+    fun appIsInEnglishOnDevicesInAnotherLanguage() {
+        val english = context.forLanguage("en").getString(HomeR.string.home_coming_soon)
+
+        listOf("vi", "fr", "ar").forEach {
+            val appContext = context.forLanguage(it).withAppLanguage(languageChosen = false)
+
+            assertEquals(it, english, appContext.getString(HomeR.string.home_coming_soon))
+            assertEquals(it, View.LAYOUT_DIRECTION_LTR, appContext.resources.configuration.layoutDirection)
+        }
+    }
+
+    @Test
+    fun defaultLanguageKeepsTheFontSizeAndThemeOfTheDevice() {
+        val device = Configuration(context.resources.configuration)
+        device.fontScale = 2f
+        device.uiMode = Configuration.UI_MODE_TYPE_NORMAL or Configuration.UI_MODE_NIGHT_YES
+
+        val app =
+            context
+                .createConfigurationContext(device)
+                .withAppLanguage(languageChosen = false)
+                .resources
+                .configuration
+
+        assertEquals(2f, app.fontScale)
+        assertEquals(Configuration.UI_MODE_NIGHT_YES, app.uiMode and Configuration.UI_MODE_NIGHT_MASK)
+    }
+
+    @Test
+    fun chosenLanguageIsNotReplacedByTheDefault() {
+        val vietnamese = context.forLanguage("vi")
+
+        val appContext = vietnamese.withAppLanguage(languageChosen = true)
+
+        assertEquals("Xếp hình", appContext.getString(HomeR.string.home_title))
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.TIRAMISU)
+    fun languageFromSystemSettingsSurvivesEveryLaunch() {
+        val localeManager = context.getSystemService(LocaleManager::class.java)
+        localeManager.applicationLocales = LocaleList.forLanguageTags("vi")
+        try {
+            repeat(2) {
+                ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                    scenario.onActivity { assertEquals("Xếp hình", it.getString(HomeR.string.home_title)) }
+                }
+            }
+            assertEquals("vi", localeManager.applicationLocales.toLanguageTags())
+        } finally {
+            localeManager.applicationLocales = LocaleList.getEmptyLocaleList()
+        }
     }
 
     @Test
