@@ -15,23 +15,30 @@ Text inside an Android screen is not indexed by Google Search. The app helps dis
 | Item | Status | Phase |
 |---|---|---|
 | App translated into many languages | Done, see [I18N.md](I18N.md) | 1 |
-| Final app name | Not decided | Before 6 |
+| App name | Decided: Puzzle | 1 |
 | Store listing | Not written | 6 |
 | Website | Not built | 6 |
 | App links | Not implemented | After the website exists |
 
 ## 1. App name
-"Puzzle" alone is too general. Many apps use the word, so players cannot find this one by name.
+The owner decided on 2 January 2027 to keep the name **Puzzle**.
 
-- Choose a **unique brand name** plus a short description: `<Brand>: Jigsaw Puzzles`.
-- Before deciding, search for the name on Google Play, Google Search and trademark databases.
-- The name must be easy to say, spell and remember in several languages.
-- Do not use "Jigidi" or the name of another game.
+| Place | Name |
+|---|---|
+| Launcher and app | Puzzle |
+| Google Play listing | `Puzzle: Jigsaw Puzzles` (22 characters, proposal) |
+
+Many apps use the word "Puzzle", so the name alone will not bring this app to the top of the search results. To compensate:
+- The Google Play name adds "Jigsaw", which describes the game and has fewer unrelated results.
+- The icon, screenshots and ratings have to set the app apart.
+- Keywords in the descriptions cover more specific searches, such as playing offline.
+
+The name can still be changed after the release, unlike the `applicationId`. Review it when preparing phase 6, and check the exact listing name for conflicts with existing apps and trademarks. Do not use "Jigidi" or the name of another game.
 
 ## 2. Google Play listing
 | Field | Limit | How to write it |
 |---|---|---|
-| App name | 30 characters | Brand first, then the main keyword |
+| App name | 30 characters | App name first, then the main keyword |
 | Short description | 80 characters | The main benefit in one sentence, with the main keyword |
 | Full description | 4000 characters | The most important points in the first 2-3 lines, then short sections |
 | Icon, feature graphic, screenshots | See [ICONS.md](ICONS.md) | The first 2-3 screenshots show real gameplay |
@@ -137,7 +144,7 @@ Review once a month after the release. Change one thing at a time, and record th
 - [ ] `contentDescription` for images
 
 **Before publishing the store listing**
-- [ ] Unique name within 30 characters, checked for conflicts
+- [ ] Listing name within 30 characters, checked for conflicts
 - [ ] Keywords researched for each listing language
 - [ ] Descriptions within the limits and true for this version
 - [ ] Icon, feature graphic and screenshots ready
