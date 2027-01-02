@@ -15,14 +15,16 @@ private val defaultLanguage = Locale.ENGLISH
  *
  * Nothing is stored here, so a later launch can never overwrite the choice of the player.
  */
-internal fun Context.withAppLanguage(languageChosen: Boolean = hasChosenLanguage()): Context {
-    if (languageChosen) return this
+internal fun Context.withAppLanguage(languageChosen: Boolean = hasChosenLanguage()): Context =
+    if (languageChosen) this else createConfigurationContext(defaultLanguageOverride())
 
-    // Only the language may be overridden. A full copy would also freeze the theme, font size and orientation.
+/** Changes only the language. A full configuration would also freeze the theme, font size and orientation. */
+internal fun defaultLanguageOverride(): Configuration {
     val override = Configuration()
+    // 0 means "not set". A new configuration starts with 1, which would reset the font size of the player.
     override.fontScale = 0f
     override.setLocale(defaultLanguage)
-    return createConfigurationContext(override)
+    return override
 }
 
 /** Android 13 added a language setting per app. Older versions get a choice with the in-app picker. */

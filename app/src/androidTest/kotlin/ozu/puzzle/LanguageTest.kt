@@ -62,13 +62,10 @@ class LanguageTest {
         device.fontScale = 2f
         device.uiMode = Configuration.UI_MODE_TYPE_NORMAL or Configuration.UI_MODE_NIGHT_YES
 
-        val app =
-            context
-                .createConfigurationContext(device)
-                .withAppLanguage(languageChosen = false)
-                .resources
-                .configuration
+        val app = Configuration(device)
+        app.updateFrom(defaultLanguageOverride())
 
+        assertEquals("en", app.locales.get(0).language)
         assertEquals(2f, app.fontScale)
         assertEquals(Configuration.UI_MODE_NIGHT_YES, app.uiMode and Configuration.UI_MODE_NIGHT_MASK)
     }
