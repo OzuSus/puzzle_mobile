@@ -60,7 +60,7 @@ Every screen that shows data must handle **loading**, **empty**, **error** (with
 ## Screen sizes
 - Design for a width of 360dp and above, and also check 320dp.
 - Picture grids use `GridCells.Adaptive`, not a fixed number of columns.
-- The board works in portrait and landscape. The app targets API 36, so the system may ignore orientation locks on large screens.
+- The board works in portrait and landscape. A game that started in portrait keeps its tall board, so its pieces look small in landscape until the player zooms in. The app targets API 36, so the system may ignore orientation locks on large screens.
 - Content draws edge to edge. Use `WindowInsets` so that system bars do not cover buttons.
 
 ## Motion

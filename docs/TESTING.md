@@ -58,7 +58,7 @@ Feature IDs are defined in [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
 | Everyday device | The owner's phone | Every new feature |
 | Tablet | 600dp and wider | Before the closed test |
 
-CI runs the device tests on API 24 and API 36 emulators for every pull request that changes code. On 2 January 2027 a 24-piece puzzle was completed by hand on a real Xiaomi 22120RN86G (Android 14, 4 GB RAM), the everyday device of the owner. The app has not been tested on a low-end device with 2-3 GB of RAM yet.
+CI runs the device tests on API 24 and API 36 emulators for every pull request that changes code. On 2 January 2027 a 24-piece puzzle was completed by hand on a real Xiaomi 22120RN86G (Android 14, 4 GB RAM), the everyday device of the owner. The dark theme, 200% font size, German, Arabic and landscape were checked by eye on the same phone. The app has not been tested on a low-end device with 2-3 GB of RAM yet.
 
 ## Manual checklist before a release
 **Installation and lifecycle**
