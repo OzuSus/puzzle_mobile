@@ -57,12 +57,6 @@ data class PuzzleState(val layout: PuzzleLayout, val board: BoardSize, val group
         return nearest
     }
 
-    /** Draws the group of [piece] above all others. Call this when a drag starts. */
-    fun bringToFront(piece: Int): PuzzleState {
-        val group = groupOf(piece)
-        return copy(groups = groups - group + group)
-    }
-
     /** Moves the whole group of [piece]. It may leave the board until it is released. */
     fun moveBy(piece: Int, distance: Point): PuzzleState = replace(groupOf(piece)) {
         it.copy(offset = it.offset + distance)

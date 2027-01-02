@@ -44,10 +44,12 @@ Progress is the percentage defined in [GAME_DESIGN.md](GAME_DESIGN.md#completion
 |---|---|
 | Drag a piece | Move the piece or its group and bring it to the front |
 | Drag an empty area | Pan the board |
-| Pinch with two fingers | Zoom around the point between the fingers |
+| Pinch with two fingers | Zoom around the point between the fingers. A piece that is being dragged is put down first |
 | Double-tap an empty area | Fit the whole board on screen |
 | Back button | Save and leave without asking |
 
+- Zoom goes from the whole board to a piece side of 160dp. The board always covers the screen or is centred on it.
+- A tool below the board shows the whole board again, for players who do not know the double tap.
 - Never place ads on the board.
 - Fingers cover small pieces, so the touch area of a piece is at least 48dp even when the piece is drawn smaller.
 

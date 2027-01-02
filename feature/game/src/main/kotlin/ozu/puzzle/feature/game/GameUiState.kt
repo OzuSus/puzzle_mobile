@@ -10,9 +10,16 @@ sealed interface GameUiState {
     /** The picture could not be opened. */
     data object Error : GameUiState
 
-    class Playing internal constructor(
+    data class Playing internal constructor(
         internal val puzzle: PuzzleState,
         internal val cut: PuzzleCut,
         internal val pieces: PieceImages
     ) : GameUiState
 }
+
+/**
+ * The player let go of a piece. Distances are in board units.
+ *
+ * @property maxSnapDistance largest distance at which the piece may snap, depending on the zoom level
+ */
+data class PieceRelease(val piece: Int, val distanceX: Float, val distanceY: Float, val maxSnapDistance: Float)

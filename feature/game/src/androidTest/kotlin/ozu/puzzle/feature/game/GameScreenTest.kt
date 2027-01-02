@@ -1,17 +1,21 @@
 package ozu.puzzle.feature.game
 
 import android.app.Application
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import ozu.puzzle.core.engine.Point
 
 class GameScreenTest {
     @get:Rule
@@ -22,7 +26,9 @@ class GameScreenTest {
     @Test
     fun boardAppearsWithAllPiecesLoose() {
         val viewModel = GameViewModel(context.applicationContext as Application)
-        composeRule.setContent { GameScreen(viewModel.uiState, onStart = viewModel::start, onBack = {}) }
+        composeRule.setContent {
+            GameScreen(viewModel.uiState, onStart = viewModel::start, onRelease = viewModel::release, onBack = {})
+        }
 
         composeRule.waitUntil(LOADING_TIMEOUT) { viewModel.uiState is GameUiState.Playing }
 
@@ -44,9 +50,36 @@ class GameScreenTest {
     }
 
     @Test
+    fun pieceDraggedToItsNeighbourJoins() {
+        val viewModel = GameViewModel(context.applicationContext as Application)
+        composeRule.setContent {
+            GameScreen(viewModel.uiState, onStart = {
+                viewModel.start(it, seed = 1)
+            }, onRelease = viewModel::release, onBack = {})
+        }
+        composeRule.waitUntil(LOADING_TIMEOUT) { viewModel.uiState is GameUiState.Playing }
+        val puzzle = (viewModel.uiState as GameUiState.Playing).puzzle
+
+        // The middle of a piece always belongs to it, so the touch cannot miss.
+        val board = composeRule.onNodeWithContentDescription(context.getString(R.string.game_picture_mountain_lake))
+        board.performTouchInput {
+            val camera = CameraLimits(puzzle.board, Size(width.toFloat(), height.toFloat()), maxScale = 1f).wholeBoard
+            val middle = puzzle.positionOf(0) + Point(puzzle.layout.pieceWidth / 2, puzzle.layout.pieceHeight / 2)
+            val distance = puzzle.groupOf(1).offset - puzzle.groupOf(0).offset + Point(4f, -4f)
+            down(Offset(middle.x, middle.y) * camera.scale + camera.offset)
+            repeat(10) { moveBy(Offset(distance.x, distance.y) * camera.scale / 10f) }
+            up()
+        }
+        composeRule.waitForIdle()
+
+        val joined = (viewModel.uiState as GameUiState.Playing).puzzle
+        assertEquals(setOf(0, 1), joined.groupOf(0).pieces)
+    }
+
+    @Test
     fun errorOffersToTryAgain() {
         var starts = 0
-        composeRule.setContent { GameScreen(GameUiState.Error, onStart = { starts++ }, onBack = {}) }
+        composeRule.setContent { GameScreen(GameUiState.Error, onStart = { starts++ }, onRelease = {}, onBack = {}) }
         composeRule.onNodeWithText(context.getString(R.string.game_load_error)).assertIsDisplayed()
         val before = composeRule.runOnIdle { starts }
 
@@ -58,7 +91,9 @@ class GameScreenTest {
     @Test
     fun backArrowLeavesTheGame() {
         var left = false
-        composeRule.setContent { GameScreen(GameUiState.Loading, onStart = {}, onBack = { left = true }) }
+        composeRule.setContent {
+            GameScreen(GameUiState.Loading, onStart = {}, onRelease = {}, onBack = { left = true })
+        }
 
         composeRule.onNodeWithContentDescription(context.getString(R.string.game_back)).performClick()
 

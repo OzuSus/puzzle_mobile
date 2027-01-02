@@ -1,5 +1,6 @@
 <resources>
     <string name="game_back">Atgal</string>
+    <string name="game_fit_board">Rodyti visą lentą</string>
     <string name="game_load_error">Nepavyko atidaryti paveikslėlio.</string>
     <string name="game_retry">Bandyti dar kartą</string>
     <string name="game_picture_mountain_lake">Raudonas burlaivis kalnų ežere</string>

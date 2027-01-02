@@ -1,5 +1,6 @@
 <resources>
     <string name="game_back">Kembali</string>
+    <string name="game_fit_board">Tampilkan seluruh papan</string>
     <string name="game_load_error">Gambar tidak dapat dibuka.</string>
     <string name="game_retry">Coba lagi</string>
     <string name="game_picture_mountain_lake">Perahu layar merah di danau pegunungan</string>

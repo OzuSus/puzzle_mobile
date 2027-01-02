@@ -14,9 +14,10 @@ class PuzzleStateTest {
     @Test
     fun `touch selects the topmost piece`() {
         val state = stateOf(pieceAt(0, 400f, 400f), pieceAt(5, 420f, 420f))
+        val turned = state.copy(groups = state.groups.reversed())
 
         assertEquals(5, state.pieceAt(Point(470f, 470f), cut, minTouchSize = 0f))
-        assertEquals(0, state.bringToFront(0).pieceAt(Point(470f, 470f), cut, minTouchSize = 0f))
+        assertEquals(0, turned.pieceAt(Point(470f, 470f), cut, minTouchSize = 0f))
     }
 
     @Test
@@ -64,13 +65,6 @@ class PuzzleStateTest {
         assertEquals(Point(310f, 280f), moved.positionOf(0))
         assertEquals(Point(410f, 280f), moved.positionOf(1))
         assertEquals(Point(700f, 700f), moved.positionOf(5))
-    }
-
-    @Test
-    fun `dragged group is drawn on top`() {
-        val state = stateOf(pieceAt(0, 100f, 100f), pieceAt(1, 300f, 100f), pieceAt(2, 500f, 100f))
-
-        assertEquals(listOf(1, 2, 0), state.bringToFront(0).groups.map { it.pieces.single() })
     }
 
     @Test

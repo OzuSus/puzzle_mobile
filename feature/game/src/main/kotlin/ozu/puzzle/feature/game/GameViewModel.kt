@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ozu.puzzle.core.engine.BoardSize
+import ozu.puzzle.core.engine.Point
 import ozu.puzzle.core.engine.PuzzleCut
 import ozu.puzzle.core.engine.PuzzleLayout
 import ozu.puzzle.core.engine.shuffledPuzzle
@@ -23,15 +24,28 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     private var isStarting = false
 
-    /** Starts a game unless there is one already. The board takes the shape of the screen, given as width / height. */
-    fun start(screenAspectRatio: Float) {
+    /**
+     * Starts a game unless there is one already. The board takes the shape of the screen, given as width / height.
+     *
+     * @param seed decides the shape and the place of all pieces
+     */
+    fun start(screenAspectRatio: Float, seed: Long = Random.nextLong()) {
         if (isStarting || uiState is GameUiState.Playing) return
         isStarting = true
         uiState = GameUiState.Loading
         viewModelScope.launch {
-            uiState = withContext(Dispatchers.Default) { createGame(screenAspectRatio, seed = Random.nextLong()) }
+            uiState = withContext(Dispatchers.Default) { createGame(screenAspectRatio, seed) }
             isStarting = false
         }
+    }
+
+    fun release(release: PieceRelease) {
+        val game = uiState as? GameUiState.Playing ?: return
+        val result =
+            game.puzzle
+                .moveBy(release.piece, Point(release.distanceX, release.distanceY))
+                .release(release.piece, game.puzzle.layout.snapLimit(release.maxSnapDistance))
+        uiState = game.copy(puzzle = result.state)
     }
 
     private fun createGame(screenAspectRatio: Float, seed: Long): GameUiState = try {

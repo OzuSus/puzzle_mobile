@@ -1,5 +1,6 @@
 <resources>
     <string name="game_back">Atrás</string>
+    <string name="game_fit_board">Ver todo el tablero</string>
     <string name="game_load_error">No se pudo abrir la imagen.</string>
     <string name="game_retry">Intentar de nuevo</string>
     <string name="game_picture_mountain_lake">Velero rojo en un lago de montaña</string>

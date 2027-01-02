@@ -1,5 +1,6 @@
 <resources>
     <string name="game_back">Bumalik</string>
+    <string name="game_fit_board">Ipakita ang buong board</string>
     <string name="game_load_error">Hindi mabuksan ang larawan.</string>
     <string name="game_retry">Subukan muli</string>
     <string name="game_picture_mountain_lake">Pulang bangkang may layag sa lawa sa bundok</string>
