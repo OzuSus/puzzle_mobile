@@ -20,6 +20,12 @@ data class PuzzleLayout(val grid: PuzzleGrid, val pictureWidth: Float, val pictu
     /** The shorter side of a piece. Joints and snapping are measured against it. */
     val pieceSide: Float get() = min(pieceWidth, pieceHeight)
 
+    /** Free space along the edge of the board, so that tabs do not reach over it either. */
+    internal val jointRoom: Float get() = pieceSide * Joint.MAX_HEIGHT
+
+    /** Centre of a piece, measured from its top left corner. */
+    internal val pieceCenter: Point get() = Point(pieceWidth / 2, pieceHeight / 2)
+
     /** Top left corner of the cell of [piece] in the finished picture, without its tabs. */
     fun homeOf(piece: Int): Point = Point(grid.columnOf(piece) * pieceWidth, grid.rowOf(piece) * pieceHeight)
 

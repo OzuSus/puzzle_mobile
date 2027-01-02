@@ -120,7 +120,7 @@ class PuzzleCutTest {
 
     private fun CutLine.distanceTo(point: Point) = abs(signedDistanceTo(point))
 
-    private fun CutLine.signedHeight() = sample().map { signedDistanceTo(it) }.maxBy { abs(it) }
+    private fun CutLine.signedHeight() = sample(steps = 20).map { signedDistanceTo(it) }.maxBy { abs(it) }
 
     private fun CutLine.isFlat() = height() < 0.01f
 
