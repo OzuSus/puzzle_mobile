@@ -1,3 +1,6 @@
 <resources>
+    <string name="game_back">Geri</string>
+    <string name="game_load_error">Resim açılamadı.</string>
+    <string name="game_retry">Tekrar dene</string>
     <string name="game_picture_mountain_lake">Dağ gölünde kırmızı yelkenli</string>
 </resources>

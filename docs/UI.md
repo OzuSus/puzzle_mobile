@@ -29,7 +29,7 @@ Home -+- Continue ----------------------> Board --> Completed
 ## Board
 ```
 +--------------------------+
-| Back    12/24   Pause  : |  Top bar: leave, progress, pause, menu
+| Back    50%     Pause  : |  Top bar: leave, progress, pause, menu
 |                          |
 |      Puzzle area         |  Takes all remaining space
 |                          |
@@ -37,6 +37,8 @@ Home -+- Continue ----------------------> Board --> Completed
 |   Preview  Hint  Edges   |  Tools, within reach of the thumb
 +--------------------------+
 ```
+
+Progress is the percentage defined in [GAME_DESIGN.md](GAME_DESIGN.md#completion), always rounded down. Pause, the menu and the tools appear with their features in phases 3 and 4.
 
 | Gesture | Result |
 |---|---|
