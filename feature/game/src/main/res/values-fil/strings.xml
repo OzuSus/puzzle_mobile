@@ -4,4 +4,5 @@
     <string name="game_load_error">Hindi mabuksan ang larawan.</string>
     <string name="game_retry">Subukan muli</string>
     <string name="game_picture_mountain_lake">Pulang bangkang may layag sa lawa sa bundok</string>
+    <string name="game_completed">Kumpleto na ang puzzle!</string>
 </resources>

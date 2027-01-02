@@ -4,4 +4,5 @@
     <string name="game_load_error">Obrázok sa nepodarilo otvoriť.</string>
     <string name="game_retry">Skúsiť znova</string>
     <string name="game_picture_mountain_lake">Červená plachetnica na horskom jazere</string>
+    <string name="game_completed">Puzzle je hotové!</string>
 </resources>

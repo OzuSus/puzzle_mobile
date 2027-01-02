@@ -4,4 +4,5 @@
     <string name="game_load_error">ছবিটি খোলা যায়নি।</string>
     <string name="game_retry">আবার চেষ্টা করুন</string>
     <string name="game_picture_mountain_lake">পাহাড়ি হ্রদে লাল পালতোলা নৌকা</string>
+    <string name="game_completed">পাজল সম্পূর্ণ!</string>
 </resources>

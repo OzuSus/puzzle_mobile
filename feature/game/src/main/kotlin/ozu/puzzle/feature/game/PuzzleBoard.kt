@@ -39,6 +39,7 @@ internal fun PuzzleBoard(
 ) {
     val lifted = controller.lifted
     LaunchedEffect(lifted) { controller.settle() }
+    LaunchedEffect(puzzle.isComplete) { if (puzzle.isComplete) controller.showFinishedPicture() }
 
     Box(
         modifier

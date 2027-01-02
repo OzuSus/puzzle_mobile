@@ -4,4 +4,5 @@
     <string name="game_load_error">Slika se nije mogla otvoriti.</string>
     <string name="game_retry">Pokušaj ponovno</string>
     <string name="game_picture_mountain_lake">Crvena jedrilica na planinskom jezeru</string>
+    <string name="game_completed">Slagalica je dovršena!</string>
 </resources>

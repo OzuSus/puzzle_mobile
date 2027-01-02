@@ -77,6 +77,46 @@ class GameScreenTest {
     }
 
     @Test
+    fun puzzleCanBeCompletedFromStartToFinish() {
+        val viewModel = GameViewModel(context.applicationContext as Application)
+        composeRule.setContent {
+            GameScreen(viewModel.uiState, onStart = viewModel::start, onRelease = viewModel::release, onBack = {})
+        }
+        composeRule.waitUntil(LOADING_TIMEOUT) { viewModel.uiState is GameUiState.Playing }
+        val message = composeRule.onNodeWithText(context.getString(R.string.game_completed))
+
+        for (piece in 1 until 24) {
+            message.assertDoesNotExist()
+            val puzzle = (viewModel.uiState as GameUiState.Playing).puzzle
+            val neighbour = puzzle.layout.grid.neighboursOf(piece).first()
+            val distance = puzzle.groupOf(neighbour).offset - puzzle.groupOf(piece).offset
+            composeRule.runOnUiThread { viewModel.release(PieceRelease(piece, distance.x, distance.y, 1f)) }
+        }
+
+        message.assertIsDisplayed()
+        composeRule.onNodeWithText("100%").assertIsDisplayed()
+    }
+
+    @Test
+    fun playAfterCompletionStartsANewGame() {
+        val viewModel = GameViewModel(context.applicationContext as Application)
+        composeRule.runOnUiThread { viewModel.start(0.5f) }
+        composeRule.waitUntil(LOADING_TIMEOUT) { viewModel.uiState is GameUiState.Playing }
+        val started = viewModel.uiState as GameUiState.Playing
+        composeRule.runOnUiThread { viewModel.onPlay() }
+        assertSame(started, viewModel.uiState)
+
+        for (piece in 1 until 24) {
+            val puzzle = (viewModel.uiState as GameUiState.Playing).puzzle
+            val distance = puzzle.groupOf(0).offset - puzzle.groupOf(piece).offset
+            composeRule.runOnUiThread { viewModel.release(PieceRelease(piece, distance.x, distance.y, 1f)) }
+        }
+        composeRule.runOnUiThread { viewModel.onPlay() }
+
+        assertSame(GameUiState.Loading, viewModel.uiState)
+    }
+
+    @Test
     fun errorOffersToTryAgain() {
         var starts = 0
         composeRule.setContent { GameScreen(GameUiState.Error, onStart = { starts++ }, onRelease = {}, onBack = {}) }

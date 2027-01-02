@@ -39,6 +39,13 @@ internal class CameraLimits(private val board: BoardSize, private val screen: Si
     /** Shows the whole board in the middle of the screen. */
     val wholeBoard = place(minScale, Offset.Zero)
 
+    /** Shows an area of the board in the middle of the screen, as large as the limits allow. */
+    fun show(topLeft: Point, width: Float, height: Float): BoardCamera {
+        val scale = min(screen.width / width, screen.height / height).coerceIn(minScale, maxScale)
+        val center = Offset(topLeft.x + width / 2, topLeft.y + height / 2)
+        return place(scale, Offset(screen.width / 2, screen.height / 2) - center * scale)
+    }
+
     /** Zooms around [focus], so that the board under the fingers stays there, and then moves by [pan]. */
     fun move(camera: BoardCamera, pan: Offset, zoom: Float, focus: Offset): BoardCamera {
         val scale = (camera.scale * zoom).coerceIn(minScale, maxScale)

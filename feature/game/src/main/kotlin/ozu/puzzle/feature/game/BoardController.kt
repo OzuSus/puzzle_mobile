@@ -59,16 +59,25 @@ internal class BoardController(
         if (screen.isEmpty()) return
         limits = CameraLimits(puzzle.board, screen, MAX_PIECE_SIDE_DP * density / puzzle.layout.pieceSide)
         cameraAnimation?.cancel()
-        camera = limits.wholeBoard
+        camera = if (puzzle.isComplete) finishedPicture() else limits.wholeBoard
     }
 
-    fun showWholeBoard() {
+    fun showWholeBoard() = moveCameraTo(limits.wholeBoard)
+
+    fun showFinishedPicture() = moveCameraTo(finishedPicture())
+
+    private fun finishedPicture(): BoardCamera {
+        val layout = puzzle.layout
+        return limits.show(puzzle.groups.single().offset, layout.pictureWidth, layout.pictureHeight)
+    }
+
+    private fun moveCameraTo(target: BoardCamera) {
         val start = camera
         cameraAnimation?.cancel()
         cameraAnimation =
             scope.launch {
                 animate(0f, 1f, animationSpec = tween(FIT_MILLIS)) { fraction, _ ->
-                    camera = BoardCamera.lerp(start, limits.wholeBoard, fraction)
+                    camera = BoardCamera.lerp(start, target, fraction)
                 }
             }
     }

@@ -4,4 +4,5 @@
     <string name="game_load_error">Не вдалося відкрити картинку.</string>
     <string name="game_retry">Спробувати ще раз</string>
     <string name="game_picture_mountain_lake">Червоний вітрильник на гірському озері</string>
+    <string name="game_completed">Пазл складено!</string>
 </resources>

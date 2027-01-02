@@ -4,4 +4,5 @@
     <string name="game_load_error">เปิดรูปภาพไม่ได้</string>
     <string name="game_retry">ลองอีกครั้ง</string>
     <string name="game_picture_mountain_lake">เรือใบสีแดงในทะเลสาบบนภูเขา</string>
+    <string name="game_completed">ต่อจิ๊กซอว์สำเร็จแล้ว!</string>
 </resources>

@@ -25,7 +25,13 @@ internal fun PuzzleApp(gameViewModel: GameViewModel) {
 
     Crossfade(screen, animationSpec = tween(SCREEN_CHANGE_MILLIS), label = "screen") { current ->
         when (current) {
-            Screen.Home -> HomeScreen(onPlay = { screen = Screen.Game })
+            Screen.Home ->
+                HomeScreen(
+                    onPlay = {
+                        gameViewModel.onPlay()
+                        screen = Screen.Game
+                    }
+                )
 
             Screen.Game ->
                 GameScreen(
