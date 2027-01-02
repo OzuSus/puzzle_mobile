@@ -33,7 +33,8 @@ There is no losing, no time limit and no move limit.
 ## Coordinates
 - Piece positions are stored in **board coordinates**, not screen pixels. Zooming and panning never change them.
 - One board unit is 1/1000 of the long side of the finished picture, so positions do not depend on the image resolution or the device.
-- The board is larger than the finished picture, to leave room for scattered pieces.
+- The board is larger than the finished picture, to leave room for scattered pieces. Its area is at least 2.5 times the picture, with at least 10% more width and height.
+- The board takes the shape of the screen when the game starts and keeps it until the end, also when the screen is rotated.
 
 ## Shuffling
 - Pieces are spread over the board using the seed, and none lies outside it.
@@ -41,7 +42,7 @@ There is no losing, no time limit and no move limit.
 - Pieces do **not rotate**. Rotation is feature C4, for later.
 
 ## Dragging
-- A touch selects the topmost piece at that point, based on the piece shape and a minimum touch area of 48dp.
+- A touch selects the topmost piece whose shape contains that point. If there is none, it selects the nearest piece whose touch area of at least 48x48dp contains the point.
 - The dragged piece is drawn on top. A joined group moves as one.
 - A piece released outside the board returns to just inside its edge.
 

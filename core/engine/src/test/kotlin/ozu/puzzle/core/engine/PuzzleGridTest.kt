@@ -32,6 +32,15 @@ class PuzzleGridTest {
     }
 
     @Test
+    fun `neighbours share an edge`() {
+        val grid = PuzzleGrid(rows = 3, columns = 3)
+
+        assertEquals(listOf(1, 3), grid.neighboursOf(0))
+        assertEquals(listOf(1, 3, 5, 7), grid.neighboursOf(4))
+        assertEquals(listOf(5, 7), grid.neighboursOf(8))
+    }
+
+    @Test
     fun `invalid input is rejected`() {
         assertThrows(IllegalArgumentException::class.java) { PuzzleGrid(rows = 1, columns = 5) }
         assertThrows(IllegalArgumentException::class.java) { PuzzleGrid.forImage(0, 100, 24) }
