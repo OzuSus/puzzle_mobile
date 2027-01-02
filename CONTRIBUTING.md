@@ -12,6 +12,8 @@ Each pull request does one thing. Consider splitting it above roughly 400 lines 
 
 Everything in the repository is written in English: code, comments, documentation, commits and pull requests.
 
+By submitting a contribution, you accept the terms for contributions in [LICENSE](LICENSE).
+
 ## Read more
 - [docs/SETUP.md](docs/SETUP.md): environment setup
 - [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md): branches, merging, releases, hotfixes
