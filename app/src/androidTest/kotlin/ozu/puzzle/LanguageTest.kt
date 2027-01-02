@@ -15,6 +15,7 @@ import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
+import ozu.puzzle.feature.game.R as GameR
 import ozu.puzzle.feature.home.R as HomeR
 
 @RunWith(AndroidJUnit4::class)
@@ -28,10 +29,10 @@ class LanguageTest {
 
     @Test
     fun everySupportedLanguageIsTranslated() {
-        val english = context.forLanguage("en").getString(HomeR.string.home_coming_soon)
+        val english = context.forLanguage("en").getString(GameR.string.game_load_error)
         val missing =
             TRANSLATED_LANGUAGES.filter {
-                context.forLanguage(it).getString(HomeR.string.home_coming_soon) == english
+                context.forLanguage(it).getString(GameR.string.game_load_error) == english
             }
 
         assertEquals(emptyList<String>(), missing)
@@ -39,19 +40,19 @@ class LanguageTest {
 
     @Test
     fun unsupportedLanguageFallsBackToEnglish() {
-        val english = context.forLanguage("en").getString(HomeR.string.home_coming_soon)
+        val english = context.forLanguage("en").getString(GameR.string.game_load_error)
 
-        assertEquals(english, context.forLanguage("sw").getString(HomeR.string.home_coming_soon))
+        assertEquals(english, context.forLanguage("sw").getString(GameR.string.game_load_error))
     }
 
     @Test
     fun appIsInEnglishOnDevicesInAnotherLanguage() {
-        val english = context.forLanguage("en").getString(HomeR.string.home_coming_soon)
+        val english = context.forLanguage("en").getString(GameR.string.game_load_error)
 
         listOf("vi", "fr", "ar").forEach {
             val appContext = context.forLanguage(it).withAppLanguage(languageChosen = false)
 
-            assertEquals(it, english, appContext.getString(HomeR.string.home_coming_soon))
+            assertEquals(it, english, appContext.getString(GameR.string.game_load_error))
             assertEquals(it, View.LAYOUT_DIRECTION_LTR, appContext.resources.configuration.layoutDirection)
         }
     }

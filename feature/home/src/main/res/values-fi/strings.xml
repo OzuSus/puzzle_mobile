@@ -1,4 +1,4 @@
 <resources>
     <string name="home_title">Palapeli</string>
-    <string name="home_coming_soon">Palapelialusta on tulossa pian.</string>
+    <string name="home_play">Pelaa</string>
 </resources>

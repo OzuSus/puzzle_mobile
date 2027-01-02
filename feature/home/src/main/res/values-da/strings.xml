@@ -1,4 +1,4 @@
 <resources>
     <string name="home_title">Puslespil</string>
-    <string name="home_coming_soon">Puslespilsbrættet er på vej.</string>
+    <string name="home_play">Spil</string>
 </resources>

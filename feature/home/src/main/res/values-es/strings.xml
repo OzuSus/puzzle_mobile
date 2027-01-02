@@ -1,4 +1,4 @@
 <resources>
     <string name="home_title">Rompecabezas</string>
-    <string name="home_coming_soon">El tablero del rompecabezas está en camino.</string>
+    <string name="home_play">Jugar</string>
 </resources>
