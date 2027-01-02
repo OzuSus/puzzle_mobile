@@ -9,6 +9,7 @@ core/
   engine/             Puzzle rules in plain Kotlin, no Android
   designsystem/       Colours, type, theme, shared UI components
 feature/
+  game/               Board: drawing, dragging, zooming
   home/               Home screen
 build-logic/          Gradle configuration shared by all modules
 ```
@@ -25,7 +26,6 @@ Create a module only when it has real code. Avoid empty modules.
 
 | Module | Responsibility | Phase |
 |---|---|---|
-| `feature:game` | Board: drawing, dragging, zooming | 2 |
 | `core:data` | Pictures, progress, settings | 3 |
 | `feature:gallery`, `feature:settings` | Picture selection, settings | 3 |
 | `core:ads` | AdMob, ad consent | 5 |
@@ -48,5 +48,9 @@ feature/game/src/main/kotlin/ozu/puzzle/feature/game/
   GameScreen.kt       UI, receives state and emits events
   GameViewModel.kt    Holds state, calls core
   GameUiState.kt      Data for the UI
+  BoardController.kt  Zoom level and dragged piece, which change with every frame
+  BoardGestures.kt    Turns touches into drags, panning and zooming
+  PuzzleBoard.kt      Draws the board, one surface for all pieces
+  PieceImages.kt      Cuts the picture into images once per game
 ```
 Data flows down as state, events flow up as callbacks.

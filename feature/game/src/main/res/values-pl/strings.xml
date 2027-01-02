@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">Wstecz</string>
+    <string name="game_fit_board">Pokaż całą planszę</string>
+    <string name="game_load_error">Nie udało się otworzyć obrazka.</string>
+    <string name="game_retry">Spróbuj ponownie</string>
+    <string name="game_picture_mountain_lake">Czerwona żaglówka na górskim jeziorze</string>
+    <string name="game_completed">Puzzle ułożone!</string>
+</resources>

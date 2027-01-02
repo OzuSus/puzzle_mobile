@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">뒤로</string>
+    <string name="game_fit_board">전체 보드 보기</string>
+    <string name="game_load_error">그림을 열 수 없습니다.</string>
+    <string name="game_retry">다시 시도</string>
+    <string name="game_picture_mountain_lake">산속 호수의 빨간 돛단배</string>
+    <string name="game_completed">퍼즐 완성!</string>
+</resources>

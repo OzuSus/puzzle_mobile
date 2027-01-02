@@ -4,7 +4,7 @@
 | Tool | Version |
 |---|---|
 | Android Studio | Narwhal 3 Feature Drop or later |
-| JDK | 17, included in Android Studio |
+| JDK | 17 or 21 for Gradle. Gradle 8.13 does not run on JDK 25, which recent Android Studio versions include |
 | Android SDK | Platform 36. Gradle downloads it once the licences are accepted |
 | Git | 2.46 or later recommended |
 | GitHub CLI (`gh`) | Recent version, for opening pull requests |
@@ -26,6 +26,16 @@ Gradle does not need to be installed. `gradlew` downloads the right version.
 4. Select a phone or emulator and press **Run**.
 
 In PowerShell, use `.\gradlew` instead of `./gradlew`.
+
+## Choosing the JDK
+**Android Studio:** open **Settings > Build, Execution, Deployment > Build Tools > Gradle** and set **Gradle JDK** to version 17 or 21. Android Studio can download one from the same menu.
+
+**Command line:** Gradle uses `JAVA_HOME`. Point it to a JDK 17 or 21 for the current PowerShell window:
+```
+$env:JAVA_HOME = "<path to JDK 17 or 21>"
+.\gradlew --version
+```
+JDKs downloaded by Android Studio are in `C:\Users\<name>\.jdks`. CI uses JDK 17.
 
 ## Using a separate GitHub account for this project
 If the computer uses another account for other work, set this one at `--local` level only:
@@ -56,5 +66,6 @@ Do not change `--global` for this project. Check the account before pushing: `gh
 | Android Studio does not support this AGP version | Update Android Studio |
 | `SDK location not found` | Open the project in Android Studio once, or set `ANDROID_HOME` |
 | SDK licences not accepted | Android Studio > SDK Manager, install Platform 36 |
+| Gradle fails and only prints a version such as `25.0.4.1` | Gradle is running on an unsupported JDK, see "Choosing the JDK" |
 | ktlint errors | `./gradlew ktlintFormat` |
 | Push is denied | The wrong GitHub account is active, see above |

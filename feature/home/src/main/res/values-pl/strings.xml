@@ -1,4 +1,4 @@
 <resources>
     <string name="home_title">Puzzle</string>
-    <string name="home_coming_soon">Plansza do układania jest w przygotowaniu.</string>
+    <string name="home_play">Graj</string>
 </resources>

@@ -29,7 +29,7 @@ Home -+- Continue ----------------------> Board --> Completed
 ## Board
 ```
 +--------------------------+
-| Back    12/24   Pause  : |  Top bar: leave, progress, pause, menu
+| Back    50%     Pause  : |  Top bar: leave, progress, pause, menu
 |                          |
 |      Puzzle area         |  Takes all remaining space
 |                          |
@@ -38,14 +38,19 @@ Home -+- Continue ----------------------> Board --> Completed
 +--------------------------+
 ```
 
+Progress is the percentage defined in [GAME_DESIGN.md](GAME_DESIGN.md#completion), always rounded down. Pause, the menu and the tools appear with their features in phases 3 and 4.
+
 | Gesture | Result |
 |---|---|
 | Drag a piece | Move the piece or its group and bring it to the front |
 | Drag an empty area | Pan the board |
-| Pinch with two fingers | Zoom around the point between the fingers |
+| Pinch with two fingers | Zoom around the point between the fingers. A piece that is being dragged is put down first |
 | Double-tap an empty area | Fit the whole board on screen |
 | Back button | Save and leave without asking |
 
+- Zoom goes from the whole board to a piece side of 160dp. The board always covers the screen or is centred on it.
+- A tool below the board shows the whole board again, for players who do not know the double tap. It is disabled while the whole board is visible, because it would do nothing.
+- When the last piece is in place, the board shows the whole picture, and a short message replaces the tools. The separate completion screen comes in phase 3. Until then, **Play** on the home screen starts the next game.
 - Never place ads on the board.
 - Fingers cover small pieces, so the touch area of a piece is at least 48dp even when the piece is drawn smaller.
 

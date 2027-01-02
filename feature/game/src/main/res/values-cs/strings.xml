@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">Zpět</string>
+    <string name="game_fit_board">Zobrazit celou plochu</string>
+    <string name="game_load_error">Obrázek se nepodařilo otevřít.</string>
+    <string name="game_retry">Zkusit znovu</string>
+    <string name="game_picture_mountain_lake">Červená plachetnice na horském jezeře</string>
+    <string name="game_completed">Puzzle je hotové!</string>
+</resources>

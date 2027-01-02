@@ -13,6 +13,18 @@ data class PuzzleGrid(val rows: Int, val columns: Int) {
 
     val pieceCount: Int get() = rows * columns
 
+    fun rowOf(piece: Int): Int = piece / columns
+
+    fun columnOf(piece: Int): Int = piece % columns
+
+    /** Pieces that share an edge with [piece] in the finished picture. */
+    fun neighboursOf(piece: Int): List<Int> = buildList {
+        if (rowOf(piece) > 0) add(piece - columns)
+        if (columnOf(piece) > 0) add(piece - 1)
+        if (columnOf(piece) < columns - 1) add(piece + 1)
+        if (rowOf(piece) < rows - 1) add(piece + columns)
+    }
+
     companion object {
         const val MIN_SIDE = 2
 

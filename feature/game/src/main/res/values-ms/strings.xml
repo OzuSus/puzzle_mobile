@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">Kembali</string>
+    <string name="game_fit_board">Tunjukkan seluruh papan</string>
+    <string name="game_load_error">Gambar tidak dapat dibuka.</string>
+    <string name="game_retry">Cuba lagi</string>
+    <string name="game_picture_mountain_lake">Perahu layar merah di tasik pergunungan</string>
+    <string name="game_completed">Teka-teki selesai!</string>
+</resources>

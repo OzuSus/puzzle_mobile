@@ -20,4 +20,5 @@ rootProject.name = "Puzzle"
 include(":app")
 include(":core:designsystem")
 include(":core:engine")
+include(":feature:game")
 include(":feature:home")

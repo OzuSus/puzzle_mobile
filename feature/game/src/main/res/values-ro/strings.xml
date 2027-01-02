@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">Înapoi</string>
+    <string name="game_fit_board">Arată toată tabla</string>
+    <string name="game_load_error">Imaginea nu a putut fi deschisă.</string>
+    <string name="game_retry">Încearcă din nou</string>
+    <string name="game_picture_mountain_lake">Barcă cu pânze roșie pe un lac de munte</string>
+    <string name="game_completed">Puzzle terminat!</string>
+</resources>

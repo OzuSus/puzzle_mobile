@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">返回</string>
+    <string name="game_fit_board">显示整个拼图板</string>
+    <string name="game_load_error">无法打开图片。</string>
+    <string name="game_retry">重试</string>
+    <string name="game_picture_mountain_lake">山间湖泊上的红色帆船</string>
+    <string name="game_completed">拼图完成！</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">Назад</string>
+    <string name="game_fit_board">Покажи цялото поле</string>
+    <string name="game_load_error">Картината не можа да се отвори.</string>
+    <string name="game_retry">Опитай отново</string>
+    <string name="game_picture_mountain_lake">Червена платноходка в планинско езеро</string>
+    <string name="game_completed">Пъзелът е завършен!</string>
+</resources>

@@ -7,8 +7,8 @@ android {
 
     defaultConfig {
         applicationId = "ozu.puzzle"
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
 
     // CI passes the signing key through environment variables. Without it, the release build is unsigned.
@@ -53,6 +53,7 @@ android {
 
 dependencies {
     implementation(project(":core:designsystem"))
+    implementation(project(":feature:game"))
     implementation(project(":feature:home"))
     implementation(libs.activity.compose)
 }

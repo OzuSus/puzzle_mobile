@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">Atpakaļ</string>
+    <string name="game_fit_board">Rādīt visu laukumu</string>
+    <string name="game_load_error">Attēlu neizdevās atvērt.</string>
+    <string name="game_retry">Mēģināt vēlreiz</string>
+    <string name="game_picture_mountain_lake">Sarkana buru laiva kalnu ezerā</string>
+    <string name="game_completed">Puzle ir salikta!</string>
+</resources>

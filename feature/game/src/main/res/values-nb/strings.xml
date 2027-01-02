@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">Tilbake</string>
+    <string name="game_fit_board">Vis hele brettet</string>
+    <string name="game_load_error">Bildet kunne ikke åpnes.</string>
+    <string name="game_retry">Prøv igjen</string>
+    <string name="game_picture_mountain_lake">Rød seilbåt på en fjellsjø</string>
+    <string name="game_completed">Puslespillet er ferdig!</string>
+</resources>

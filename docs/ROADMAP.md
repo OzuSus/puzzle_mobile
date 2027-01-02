@@ -13,6 +13,6 @@ Goals and features for each phase are in [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.
 | 7 | Release with real ads | The app is public on Google Play |
 | 8 | Growth: new pictures, store listing improvements | Players come back regularly |
 
-In progress: **phase 1**. Next: **phase 2**.
+Done: **phases 1 and 2**. Next: **phase 3**.
 
 Not in the first version: accounts, comments, leaderboards and public picture sharing. They need a server and moderation.

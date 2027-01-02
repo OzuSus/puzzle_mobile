@@ -1,6 +1,6 @@
 # Performance
 
-The board may draw 300 pieces at the same time, so performance matters from the start. The limits below are **targets that have not been measured yet**. Record results in the table at the end.
+The board may draw 300 pieces at the same time, so performance matters from the start. Record results in the table at the end. The targets are not confirmed on a device with 2-3 GB of RAM yet.
 
 ## Targets
 | Metric | Target | Measured on |
@@ -46,4 +46,10 @@ Pull requests that change drawing or picture handling must include measurements 
 ## Results
 | Date | Version | Device | Pieces | Result |
 |---|---|---|---|---|
-| - | - | - | - | Not measured yet |
+| 2 January 2027 | Phase 2, release build | Xiaomi 22120RN86G, Android 14, 4 GB RAM, 60 Hz | 24 | Created in 129 ms. 283 frames: 0% janky, 95th percentile 11 ms. Whole app 107 MB |
+| 2 January 2027 | Phase 2, release build changed to 300 target pieces | Same | 294 | Created in 385 ms. 726 frames: 1% janky, 95th percentile 17 ms. Whole app 117 MB |
+
+- Frames come from `gfxinfo` during 24 automated drags of half a second. The board was also touched by hand during the run with 294 pieces.
+- Cold start took 0.6 to 0.9 seconds, and 1.2 to 2.3 seconds for the first start after an installation.
+- Memory is the total PSS of the app, not only the picture and the pieces.
+- A complete game played by hand on a debug build, which is slower: 4597 frames, 4% janky, 95th percentile 18 ms.

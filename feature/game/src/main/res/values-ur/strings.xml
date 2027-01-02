@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">واپس</string>
+    <string name="game_fit_board">پورا بورڈ دکھائیں</string>
+    <string name="game_load_error">تصویر نہیں کھل سکی۔</string>
+    <string name="game_retry">دوبارہ کوشش کریں</string>
+    <string name="game_picture_mountain_lake">پہاڑی جھیل پر سرخ بادبانی کشتی</string>
+    <string name="game_completed">پزل مکمل ہو گئی!</string>
+</resources>

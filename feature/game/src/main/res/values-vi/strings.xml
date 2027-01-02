@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">Quay lại</string>
+    <string name="game_fit_board">Hiện toàn bộ bàn chơi</string>
+    <string name="game_load_error">Không mở được hình.</string>
+    <string name="game_retry">Thử lại</string>
+    <string name="game_picture_mountain_lake">Thuyền buồm đỏ trên hồ núi</string>
+    <string name="game_completed">Đã ghép xong!</string>
+</resources>

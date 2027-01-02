@@ -1,0 +1,8 @@
+<resources>
+    <string name="game_back">Назад</string>
+    <string name="game_fit_board">Показать всё поле</string>
+    <string name="game_load_error">Не удалось открыть картинку.</string>
+    <string name="game_retry">Повторить</string>
+    <string name="game_picture_mountain_lake">Красный парусник на горном озере</string>
+    <string name="game_completed">Пазл собран!</string>
+</resources>
