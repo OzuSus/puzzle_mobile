@@ -1,0 +1,4 @@
+<resources>
+    <!-- Name of a puzzle picture -->
+    <string name="game_picture_mountain_lake">Red sailboat on a mountain lake</string>
+</resources>

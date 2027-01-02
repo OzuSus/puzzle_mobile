@@ -48,4 +48,4 @@ Files without a credit row are not merged.
 ## Credits
 | File | Author | Source | Licence | Date |
 |---|---|---|---|---|
-| - | - | - | - | No images or sounds yet |
+| `nature_mountain_lake_01.webp` | OzuSus | Original vector drawing, made for this project with a script and AI assistance | Owned by the project | 2 January 2027 |
