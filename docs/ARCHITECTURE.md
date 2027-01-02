@@ -48,6 +48,7 @@ feature/game/src/main/kotlin/ozu/puzzle/feature/game/
   GameScreen.kt       UI, receives state and emits events
   GameViewModel.kt    Holds state, calls core
   GameUiState.kt      Data for the UI
+  PuzzleBoard.kt      Draws the board, one surface for all pieces
   PieceImages.kt      Cuts the picture into images once per game
 ```
 Data flows down as state, events flow up as callbacks.

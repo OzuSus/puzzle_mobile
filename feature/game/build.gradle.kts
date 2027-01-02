@@ -8,4 +8,5 @@ android {
 
 dependencies {
     implementation(project(":core:engine"))
+    implementation(libs.lifecycle.viewmodel)
 }
