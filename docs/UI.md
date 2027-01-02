@@ -49,7 +49,7 @@ Progress is the percentage defined in [GAME_DESIGN.md](GAME_DESIGN.md#completion
 | Back button | Save and leave without asking |
 
 - Zoom goes from the whole board to a piece side of 160dp. The board always covers the screen or is centred on it.
-- A tool below the board shows the whole board again, for players who do not know the double tap.
+- A tool below the board shows the whole board again, for players who do not know the double tap. It is disabled while the whole board is visible, because it would do nothing.
 - When the last piece is in place, the board shows the whole picture, and a short message replaces the tools. The separate completion screen comes in phase 3. Until then, **Play** on the home screen starts the next game.
 - Never place ads on the board.
 - Fingers cover small pieces, so the touch area of a piece is at least 48dp even when the piece is drawn smaller.
