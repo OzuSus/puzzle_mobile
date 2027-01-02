@@ -96,7 +96,7 @@ fun GameScreen(
                 contentAlignment = Alignment.Center
             ) {
                 if (game != null && controller != null) {
-                    if (game.puzzle.isComplete) CompletedMessage() else GameTools(controller::showWholeBoard)
+                    if (game.puzzle.isComplete) CompletedMessage() else GameTools(controller)
                 }
             }
         }
@@ -137,8 +137,8 @@ private fun CompletedMessage() {
 
 /** Tools for the board, within reach of the thumb. */
 @Composable
-private fun GameTools(onShowWholeBoard: () -> Unit) {
-    TextButton(onClick = onShowWholeBoard) {
+private fun GameTools(controller: BoardController) {
+    TextButton(onClick = controller::showWholeBoard, enabled = controller.canShowWholeBoard) {
         Icon(painterResource(DesignR.drawable.ic_fit_board_24), contentDescription = null)
         Spacer(Modifier.width(PuzzleSpacing.xs))
         Text(stringResource(R.string.game_fit_board))

@@ -87,6 +87,17 @@ class BoardControllerTest {
     }
 
     @Test
+    fun `whole board can be shown only after zooming in`() {
+        assertFalse(controller.canShowWholeBoard)
+
+        controller.onMoveCamera(Offset.Zero, zoom = 2f, focus = Offset(250f, 250f))
+        assertTrue(controller.canShowWholeBoard)
+
+        controller.onMoveCamera(Offset.Zero, zoom = 0.1f, focus = Offset(250f, 250f))
+        assertFalse(controller.canShowWholeBoard)
+    }
+
+    @Test
     fun `new screen size shows the whole board again`() {
         controller.onMoveCamera(Offset.Zero, zoom = 3f, focus = Offset.Zero)
 

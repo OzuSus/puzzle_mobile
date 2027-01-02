@@ -4,11 +4,14 @@ import android.app.Application
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pinch
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -114,6 +117,33 @@ class GameScreenTest {
         composeRule.runOnUiThread { viewModel.onPlay() }
 
         assertSame(GameUiState.Loading, viewModel.uiState)
+    }
+
+    @Test
+    fun wholeBoardButtonWorksOnlyAfterZoomingIn() {
+        val viewModel = GameViewModel(context.applicationContext as Application)
+        composeRule.setContent {
+            GameScreen(viewModel.uiState, onStart = viewModel::start, onRelease = viewModel::release, onBack = {})
+        }
+        composeRule.waitUntil(LOADING_TIMEOUT) { viewModel.uiState is GameUiState.Playing }
+        val button = composeRule.onNodeWithText(context.getString(R.string.game_fit_board))
+        button.assertIsNotEnabled()
+
+        composeRule
+            .onNodeWithContentDescription(context.getString(R.string.game_picture_mountain_lake))
+            .performTouchInput {
+                pinch(
+                    center - Offset(40f, 0f),
+                    center - Offset(140f, 0f),
+                    center + Offset(40f, 0f),
+                    center + Offset(140f, 0f)
+                )
+            }
+        button.assertIsEnabled()
+
+        button.performClick()
+        composeRule.waitForIdle()
+        button.assertIsNotEnabled()
     }
 
     @Test

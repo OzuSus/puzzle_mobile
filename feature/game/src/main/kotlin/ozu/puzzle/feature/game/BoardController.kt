@@ -4,6 +4,7 @@ import androidx.compose.animation.core.AnimationVector2D
 import androidx.compose.animation.core.TwoWayConverter
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -51,8 +52,11 @@ internal class BoardController(
     var liftedOffset by mutableStateOf(Point.Zero)
         private set
 
-    private var limits = CameraLimits(initialPuzzle.board, Size(1f, 1f), maxScale = 1f)
+    private var limits by mutableStateOf(CameraLimits(initialPuzzle.board, Size(1f, 1f), maxScale = 1f))
     private var cameraAnimation: Job? = null
+
+    /** False while the whole board is visible, because showing it again would do nothing. */
+    val canShowWholeBoard by derivedStateOf { camera.scale > limits.wholeBoard.scale * ZOOM_TOLERANCE }
 
     /** Call this when the size of the board on screen changes, for example after a rotation. */
     fun onScreenSize(screen: Size) {
@@ -130,6 +134,9 @@ internal class BoardController(
 
         /** At the largest zoom a piece is this wide, whatever the number of pieces is. */
         const val MAX_PIECE_SIDE_DP = 160f
+
+        /** Ignores a zoom that is too small to see. */
+        const val ZOOM_TOLERANCE = 1.01f
 
         // See docs/UI.md, Motion.
         const val SNAP_MILLIS = 120
