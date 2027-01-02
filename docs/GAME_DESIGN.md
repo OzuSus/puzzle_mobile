@@ -50,7 +50,8 @@ There is no losing, no time limit and no move limit.
 - Snapping is checked only **on release**, and only between pieces that are **neighbours in the original picture**.
 - Pieces snap when the distance from the correct position is less than or equal to the limit. The limit is the smaller of 25% of the piece side and 24dp on screen.
 - The released group moves to the group that stands still. The limit and direction do not depend on piece order.
-- One release can join several groups. After joining, check again until no more groups can be joined.
+- One release can join several groups, starting with the nearest one. After joining, check again until no more groups can be joined.
+- After a release, a group is drawn below all smaller groups, so that it cannot hide loose pieces.
 - Joined pieces cannot be separated.
 - Groups can be built anywhere on the board, not only at a fixed position.
 

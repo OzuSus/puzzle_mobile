@@ -20,6 +20,13 @@ data class PuzzleLayout(val grid: PuzzleGrid, val pictureWidth: Float, val pictu
     /** The shorter side of a piece. Joints and snapping are measured against it. */
     val pieceSide: Float get() = min(pieceWidth, pieceHeight)
 
+    /**
+     * The largest distance from the right place at which a piece still snaps.
+     *
+     * @param maxOnScreen limit for the finger, converted from the screen to board units at the current zoom level
+     */
+    fun snapLimit(maxOnScreen: Float): Float = min(pieceSide * SNAP_LIMIT, maxOnScreen)
+
     /** Free space along the edge of the board, so that tabs do not reach over it either. */
     internal val jointRoom: Float get() = pieceSide * Joint.MAX_HEIGHT
 
@@ -31,6 +38,9 @@ data class PuzzleLayout(val grid: PuzzleGrid, val pictureWidth: Float, val pictu
 
     companion object {
         const val LONG_SIDE = 1000f
+
+        /** As a fraction of [pieceSide]. */
+        internal const val SNAP_LIMIT = 0.25f
 
         fun forImage(imageWidth: Int, imageHeight: Int, targetPieces: Int): PuzzleLayout {
             val grid = PuzzleGrid.forImage(imageWidth, imageHeight, targetPieces)

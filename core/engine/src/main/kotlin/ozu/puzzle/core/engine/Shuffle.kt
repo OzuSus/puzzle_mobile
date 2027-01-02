@@ -65,6 +65,6 @@ private class Shuffle(private val layout: PuzzleLayout, board: BoardSize, privat
 
     private companion object {
         /** Twice the largest snapping distance, as a fraction of the piece side. */
-        const val MIN_DISTANCE = 0.5f
+        const val MIN_DISTANCE = 2 * PuzzleLayout.SNAP_LIMIT
     }
 }

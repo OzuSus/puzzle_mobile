@@ -78,15 +78,21 @@ class PuzzleStateTest {
         val state = stateOf(pieceAt(0, 400f, 400f))
 
         // 25 units are kept free for a tab.
-        assertEquals(Point(25f, 25f), state.moveBy(0, Point(-5000f, -5000f)).release(0).positionOf(0))
-        assertEquals(Point(875f, 875f), state.moveBy(0, Point(5000f, 5000f)).release(0).positionOf(0))
+        assertEquals(
+            Point(25f, 25f),
+            state.moveBy(0, Point(-5000f, -5000f)).release(0, snapLimit = 25f).state.positionOf(0)
+        )
+        assertEquals(
+            Point(875f, 875f),
+            state.moveBy(0, Point(5000f, 5000f)).release(0, snapLimit = 25f).state.positionOf(0)
+        )
     }
 
     @Test
     fun `group released outside the board returns as a whole`() {
         val state = stateOf(PieceGroup(setOf(1, 2, 5), Point(300f, 300f)))
 
-        val released = state.moveBy(5, Point(5000f, -5000f)).release(5)
+        val released = state.moveBy(5, Point(5000f, -5000f)).release(5, snapLimit = 25f).state
 
         assertEquals(Point(775f, 25f), released.positionOf(1))
         assertEquals(Point(875f, 125f), released.positionOf(5))
@@ -96,7 +102,7 @@ class PuzzleStateTest {
     fun `release inside the board does not move a piece`() {
         val state = stateOf(pieceAt(0, 400f, 400f))
 
-        assertEquals(state, state.release(0))
+        assertEquals(state, state.release(0, snapLimit = 25f).state)
     }
 
     private fun stateOf(vararg groups: PieceGroup) = PuzzleState(layout, board, groups.toList())
