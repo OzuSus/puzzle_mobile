@@ -1,5 +1,6 @@
 package ozu.puzzle.feature.game
 
+import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +30,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -45,6 +47,13 @@ import java.text.NumberFormat
 import ozu.puzzle.core.designsystem.PuzzleSpacing
 import ozu.puzzle.core.designsystem.PuzzleTheme
 import ozu.puzzle.core.designsystem.R as DesignR
+import ozu.puzzle.core.engine.BoardSize
+import ozu.puzzle.core.engine.PieceGroup
+import ozu.puzzle.core.engine.Point
+import ozu.puzzle.core.engine.PuzzleCut
+import ozu.puzzle.core.engine.PuzzleLayout
+import ozu.puzzle.core.engine.PuzzleState
+import ozu.puzzle.core.engine.shuffledPuzzle
 
 /**
  * @param onStart called with the width / height of the board area once it is known, and again to retry after an error
@@ -193,4 +202,34 @@ private fun GameScreenLoadingPreview() {
 @Composable
 private fun GameScreenErrorPreview() {
     PuzzleTheme { GameScreen(GameUiState.Error, onStart = {}, onRelease = {}, onBack = {}) }
+}
+
+@Preview
+@Composable
+private fun GameScreenPlayingPreview() {
+    PuzzleTheme { GameScreen(previewGame(isComplete = false), onStart = {}, onRelease = {}, onBack = {}) }
+}
+
+@Preview
+@Composable
+private fun GameScreenCompletedPreview() {
+    PuzzleTheme { GameScreen(previewGame(isComplete = true), onStart = {}, onRelease = {}, onBack = {}) }
+}
+
+/** A small plain picture, because previews cannot wait for a real one. */
+@Composable
+private fun previewGame(isComplete: Boolean): GameUiState {
+    val color = MaterialTheme.colorScheme.primaryContainer.toArgb()
+    return remember(isComplete, color) {
+        val picture = Bitmap.createBitmap(600, 400, Bitmap.Config.ARGB_8888).apply { eraseColor(color) }
+        val layout = PuzzleLayout.forImage(picture.width, picture.height, targetPieces = 24)
+        val cut = PuzzleCut(layout, seed = 1)
+        val board = BoardSize.forPicture(layout, screenAspectRatio = 0.5f)
+        val allPieces = PieceGroup((0 until layout.grid.pieceCount).toSet(), Point(100f, 500f))
+        GameUiState.Playing(
+            if (isComplete) PuzzleState(layout, board, listOf(allPieces)) else shuffledPuzzle(layout, board, seed = 1),
+            cut,
+            PieceImages.cut(picture, cut)
+        )
+    }
 }

@@ -18,7 +18,7 @@
 | File | Meaning | Original symbol | Phase |
 |---|---|---|---|
 | `ic_back_24` | Back | `arrow_back` | 2 |
-| `ic_menu_24` | Menu | `more_vert` | 2 |
+| `ic_menu_24` | Menu | `more_vert` | 3 |
 | `ic_fit_board_24` | Show the whole board | `fit_screen` | 2 |
 | `ic_play_24`, `ic_pause_24` | Play, pause | `play_arrow`, `pause` | 3 |
 | `ic_preview_24` | View the full picture | `image` | 3 |
